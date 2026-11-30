@@ -1,0 +1,124 @@
+/* =====================================================================
+   BLOOMSTITCH: YOUR WEBSITE CONTENT
+   =====================================================================
+   This is the ONLY file you need to edit. Open it in any text editor
+   (Notepad, TextEdit, VS Code), make changes, save, and refresh the page.
+
+   THREE RULES THAT KEEP THE SITE WORKING
+   1. Text goes inside "double quotes".  To use a quote inside text, write \"
+   2. Every line in a list ends with a comma  ,
+   3. Do not delete the brackets  { }  [ ]
+
+   If the page shows a red "content.js has a mistake" box after you save,
+   undo your last change (Ctrl+Z / Cmd+Z) and look for a missing quote or comma.
+
+   PHOTOS: put photo files in the "images" folder, then write the name,
+   for example  img: "images/tote-bag.jpg"
+   Square photos (same width and height) look best for products.
+   ===================================================================== */
+
+const CONFIG = {
+
+  // ---------- 1. CONTACT -------------------------------------------------
+  WHATSAPP: "919999999999",   // Country code + number. No +, no spaces. India: 91 then your 10 digits.
+  EMAIL: "hello@yourmail.com", // Leave "" to hide
+  SOCIALS: [                   // Delete a line to hide it. Copy a line to add one.
+    { name: "Instagram", url: "https://www.instagram.com/madhavi__more" }
+  ],
+
+  // ---------- 2. TOP OF THE PAGE -----------------------------------------
+  HERO_TITLE: "Painted, stitched and sculpted by hand.",
+  HERO_TEXT: "Fabric painting and embroidery. Lippan art and clay jewellery. Every Bloomstitch piece is made one at a time.",
+  HERO_IMAGE: "",              // A wide photo, e.g. "images/hero.jpg". Leave "" for the colour background.
+
+  // ---------- 3. CART REWARDS (set an amount to 0 to switch it off) -------
+  FREE_SHIPPING_AT: 999,
+  DISCOUNT_AT: 2000, DISCOUNT_PERCENT: 10,
+  GIFT_AT: 2500, GIFT_TEXT: "a free mystery gift",
+  SHIPPING_NOTE: "Shipping cost is confirmed on WhatsApp.", // Shown in the cart when shipping is not free
+  ANNOUNCE: "",                // Top strip text. Leave "" to build it from the rewards above.
+
+  // Short points shown in the strip under the top photo
+  TRUST: ["Handmade", "Custom orders welcome", "Order on WhatsApp", "Gift-ready packaging"],
+
+  // ---------- 4. YOUR TWO CRAFTS -----------------------------------------
+  // key: a short id, never shown (do not change it unless you also change SUBS below)
+  // img: background photo for the big tile, e.g. "images/fabric.jpg"
+  LINES: [
+    { key: "fabric", name: "Fabric & Thread", tagline: "Fabric painting and embroidery on cloth you can wear, hang and gift.", emoji: "🎨", img: "" },
+    { key: "clay",   name: "Clay",            tagline: "Lippan art and clay jewellery, shaped and finished by hand.",           emoji: "🏺", img: "" }
+  ],
+
+  // ---------- 5. PRODUCT TYPES -------------------------------------------
+  // line: must be "fabric" or "clay" (a key from LINES above)
+  // custom: the text on the "Made just for you" card
+  SUBS: [
+    { key: "fabric-painting", line: "fabric", name: "Fabric painting", emoji: "🎨", img: "", desc: "Hand-painted designs on fabric.", custom: "Painted designs on tote bags, dupattas, kurtas or your own fabric." },
+    { key: "embroidery",      line: "fabric", name: "Embroidery",      emoji: "🪡", img: "", desc: "Thread work, stitched slowly.",    custom: "Embroidered hoops, names, flowers and keepsake gifts." },
+    { key: "lippan",          line: "clay",   name: "Lippan art",      emoji: "🪞", img: "", desc: "Clay and mirror wall art.",        custom: "Lippan nameplates and wall pieces in your size and colours." },
+    { key: "jewellery",       line: "clay",   name: "Clay jewellery",  emoji: "🌸", img: "", desc: "Earrings and pendants in clay.",   custom: "Earrings and pendants in your colours, or a matching gift set." }
+  ],
+
+  // ---------- 6. WHY BLOOMSTITCH -----------------------------------------
+  FEATURES: [
+    { icon: "🤲", title: "Made by hand",     text: "Every piece is painted, stitched or shaped by us, one at a time." },
+    { icon: "🎁", title: "Made for gifting", text: "Packed with care and ready to give. Ask us to add a handwritten note." },
+    { icon: "✨", title: "Made your way",    text: "Choose your colours and size. We make it to order." }
+  ],
+
+  // ---------- 7. OUR STORY -----------------------------------------------
+  ABOUT_IMAGE: "",             // Optional photo of you or your workspace, e.g. "images/me.jpg"
+  ABOUT_TEXT: "Bloomstitch began at a kitchen table with a paintbrush, a needle and a lump of clay. Today it is a small studio making pieces that feel personal: painted, stitched and shaped by hand, one at a time.",
+
+  // ---------- 8. CUSTOMER REVIEWS ----------------------------------------
+  // This section stays HIDDEN until you add at least one real message from a customer.
+  // To add one, remove the two slashes // at the start of a line below and change the words.
+  TESTIMONIALS: [
+    // { text: "Paste the customer's message here.", name: "Customer name, City" },
+    // { text: "Paste another message here.", name: "Customer name, City" },
+  ],
+
+  // ---------- 9. QUESTIONS (FAQ) -----------------------------------------
+  FAQ: [
+    { q: "How long does an order take?",  a: "Ready pieces ship in 2 to 3 days. Custom pieces take longer, and we confirm the date with you on WhatsApp." },
+    { q: "Can I order a custom design?",   a: "Yes. Use the Made just for you section and tell us your idea, colours, size and the date you need it by." },
+    { q: "How do I pay?",                  a: "After you confirm your order on WhatsApp, we send you a UPI payment link." },
+    { q: "How do I care for my piece?",    a: "Fabric pieces: gentle hand wash in cold water. Clay pieces: keep dry and away from heavy knocks." },
+    { q: "Can I exchange my order?",       a: "Message us on WhatsApp within 7 days of delivery, with photos, and we will help." }
+  ]
+};
+
+
+/* =====================================================================
+   10. PRODUCTS
+   =====================================================================
+   To ADD a product: copy one whole line { ... }, paste it below, change the
+   details and give it a NEW id number (every id must be different).
+   To REMOVE a product: delete its whole line.
+
+   id        a unique number (it also makes a share link: yoursite.com/#product-3)
+   name      product name
+   sub       product type: "fabric-painting", "embroidery", "lippan" or "jewellery"
+   price     price in rupees, numbers only (no ₹ and no commas)
+   desc      one short line about the product
+
+   OPTIONAL (leave out if not needed):
+   oldPrice  original price, shown crossed out
+   tag       small label, e.g. "New" or "Bestseller"
+   best      true = also show in Best sellers (up to 4)
+   colors    list of colour choices, e.g. ["Pink", "Blue"]
+   img       main photo, e.g. "images/tote.jpg"  (leave "" to show the emoji)
+   img2      second photo, shown when the mouse hovers
+   soldOut   true = shows "Sold out" and cannot be added to the cart
+   ===================================================================== */
+
+const PRODUCTS = [
+  { id: 1, name: "Hand-painted tote bag", sub: "fabric-painting", price: 799,  oldPrice: 999, tag: "Bestseller", best: true, desc: "A sturdy cotton tote with a floral design painted by hand.", emoji: "👜", img: "", colors: ["Pink", "Blue", "Natural"] },
+  { id: 2, name: "Painted dupatta",       sub: "fabric-painting", price: 1499, desc: "Soft dupatta with a hand-painted border.", emoji: "🧣", img: "" },
+  { id: 3, name: "Embroidered hoop art",  sub: "embroidery",      price: 649,  best: true, desc: "A 6 inch hoop of stitched flowers, ready to hang.", emoji: "🌼", img: "", colors: ["Cream", "Sage", "Lavender"] },
+  { id: 4, name: "Embroidered name patch", sub: "embroidery",     price: 349,  tag: "New", desc: "Any name, stitched in your favourite colour.", emoji: "🧵", img: "" },
+  { id: 5, name: "Lippan art nameplate",  sub: "lippan",          price: 1799, best: true, desc: "Clay and mirror nameplate for your front door.", emoji: "🪞", img: "" },
+  { id: 6, name: "Lippan wall piece",     sub: "lippan",          price: 2499, desc: "A round mirror-work piece that catches the light.", emoji: "✨", img: "", soldOut: true },
+  { id: 7, name: "Clay floral earrings",  sub: "jewellery",       price: 449,  best: true, tag: "Bestseller", desc: "Lightweight flower earrings, sealed for shine.", emoji: "🌸", img: "", colors: ["Pink", "Yellow", "White"] },
+  { id: 8, name: "Clay pendant",          sub: "jewellery",       price: 599,  desc: "A small hand-shaped pendant on an adjustable cord.", emoji: "💎", img: "" }
+];
