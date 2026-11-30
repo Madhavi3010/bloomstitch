@@ -116,6 +116,19 @@ If a photo name is wrong, the product shows its emoji instead, so nothing looks 
 
 ---
 
+## Our work (photo gallery)
+
+At the bottom of `content.js` is the `WORK` list: photos of pieces you have made.
+To add one, upload the photo to `images`, then copy a line and change it:
+
+```js
+{ img: "images/my-new-piece.jpg", title: "Daisy tote bag", type: "Fabric painting", desc: "Painted on a canvas tote." },
+```
+
+Customers tap a photo to see it bigger and swipe through the rest. **"Want one like this?"** opens WhatsApp with that piece's name.
+
+---
+
 ## Cart rewards
 
 ```js

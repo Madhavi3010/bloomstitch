@@ -242,7 +242,17 @@
   .qv h3{font-size:1.7rem;margin-bottom:6px;padding-right:30px}
   .qv .stack{display:grid;gap:12px;align-content:start}
   .close{position:absolute;top:10px;right:12px;background:var(--lav);border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1.1rem;z-index:2}
-  .gal{display:grid;gap:10px;align-content:start}
+  .gal{display:grid;gap:10px;align-content:start;min-width:0}
+  .nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#2B1B3A;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:1}
+  .nav-arrow.prev{left:10px} .nav-arrow.next{right:10px}
+  .nav-arrow:hover{background:var(--thread);color:#fff}
+  .pic-count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(20,10,30,.7);color:#fff;font-size:.85rem;font-weight:700;padding:2px 12px;border-radius:999px}
+  .pics{position:absolute;right:8px;bottom:8px;background:rgba(20,10,30,.72);color:#fff;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px}
+  .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .wk{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--lav)}
+  .wk img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .wk:hover img{transform:scale(1.05)}
+  .wk span{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(20,10,30,.8));color:#fff;font-weight:700;text-align:left;font-size:.95rem}
   .strip{display:flex;gap:8px;overflow-x:auto}
   .strip button{flex:0 0 64px;height:64px;padding:0;border:2px solid var(--lav);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--lav)}
   .strip button[aria-pressed="true"]{border-color:var(--thread)}
@@ -272,6 +282,7 @@
     .hero::after{inset:8px}
     .qv .thumb{font-size:4.5rem;max-height:46vh}
     .wa-float span{display:none}
+    .wgrid{grid-template-columns:1fr 1fr;gap:10px}
     .wa-float{padding:14px}
   }
   @media(max-width:420px){
@@ -334,6 +345,14 @@
       <h2>Best sellers</h2>
       <p class="sub">The pieces people ask for most.</p>
       <div class="grid" id="bestGrid"></div>
+    </div>
+  </section>
+
+  <section id="work" hidden>
+    <div class="wrap">
+      <h2>Our work</h2>
+      <p class="sub">Pieces we have painted. Tap one to see it bigger, or ask us to paint one like it for you.</p>
+      <div class="wgrid" id="workGrid"></div>
     </div>
   </section>
 
@@ -615,6 +634,7 @@
       li.append(b, menu); ul.appendChild(li);
     });
     if (PRODUCTS.some(p => p.best)) plain("Best sellers", "#best");
+    if (typeof WORK !== "undefined" && WORK.length) plain("Our work", "#work");
     plain("Custom orders", "#custom"); plain("Our story", "#about"); plain("Contact", "#contact");
     document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeDropdowns(); if (!e.target.closest("nav")) closeMenus(); });
     $("menuBtn").onclick = () => { const o = !ul.classList.contains("open"); ul.classList.toggle("open", o); $("menuBtn").setAttribute("aria-expanded", o); };
@@ -668,6 +688,7 @@
     const s = subOf(p);
     const card = el("article", "card stitch" + (p.soldOut ? " out" : "")); card.dataset.line = s.line;
     const t = el("button", "thumb"); t.setAttribute("aria-label", "View " + p.name); t.appendChild(thumbInner(p, true)); t.onclick = () => openQV(p);
+    const nPics = picsOf(p).length; if (nPics > 1) t.appendChild(el("span", "pics", "📷 " + nPics));
     card.appendChild(t);
     card.appendChild(el("span", "cat", s.name));
     const badge = p.soldOut ? "Sold out" : p.tag;
@@ -726,28 +747,72 @@
   $("q").oninput = e => { st.q = e.target.value.trim().toLowerCase(); renderProducts(); };
   $("sort").onchange = e => { st.sort = e.target.value; renderProducts(); };
 
+  // ---------- photo slider (arrows, swipe, thumbnails) ----------
+  const picsOf = p => [p.img, p.img2, ...(p.photos || [])].filter(Boolean);
+  function makeSlider(pics, start, fallback, onChange){
+    const left = el("div", "gal"), th = el("div", "thumb stitch"); left.appendChild(th);
+    if (!pics.length) { th.appendChild(fallback); return left; }
+    const main = el("img"); main.alt = ""; th.appendChild(main);
+    let i = 0; const btns = []; let count = null;
+    const show = k => {
+      i = (k + pics.length) % pics.length; main.src = pics[i];
+      btns.forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+      if (count) count.textContent = `${i + 1} / ${pics.length}`;
+      if (onChange) onChange(i);
+    };
+    if (pics.length > 1) {
+      const prev = el("button", "nav-arrow prev", "‹"), next = el("button", "nav-arrow next", "›");
+      prev.setAttribute("aria-label", "Previous photo"); next.setAttribute("aria-label", "Next photo");
+      prev.onclick = () => show(i - 1); next.onclick = () => show(i + 1);
+      count = el("span", "pic-count"); th.append(prev, next, count);
+      let x0 = null;
+      th.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+      th.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+      qv.onkeydown = e => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); };
+      const strip = el("div", "strip");
+      pics.forEach((src, k) => {
+        const b = el("button"); b.setAttribute("aria-label", `Photo ${k + 1} of ${pics.length}`);
+        const im = el("img"); im.src = src; im.alt = ""; im.loading = "lazy"; b.appendChild(im);
+        b.onclick = () => show(k); btns.push(b); strip.appendChild(b);
+      });
+      left.appendChild(strip);
+    } else qv.onkeydown = null;
+    show(start || 0);
+    return left;
+  }
+
+  // ---------- our work gallery ----------
+  const WORKS = (typeof WORK !== "undefined" && Array.isArray(WORK)) ? WORK.filter(w => w && w.img) : [];
+  $("work").hidden = !WORKS.length;
+  WORKS.forEach((w, k) => {
+    const b = el("button", "wk"); b.setAttribute("aria-label", "View " + (w.title || "photo"));
+    const im = el("img"); im.src = w.img; im.alt = w.title || ""; im.loading = "lazy"; b.appendChild(im);
+    if (w.title) b.appendChild(el("span", "", w.title));
+    b.onclick = () => openWork(k); $("workGrid").appendChild(b);
+  });
+  function openWork(k){
+    qv.innerHTML = "";
+    const wrap = el("div", "qv"), box = el("div", "stack");
+    const cat = el("span", "cat"); cat.style.marginTop = "0"; cat.style.color = "var(--thread)";
+    const h = el("h3"), d = el("p", "note");
+    const ask = el("a", "btn wa wide"); ask.target = "_blank"; ask.rel = "noopener";
+    box.append(cat, h, d, ask);
+    const custom = el("a", "btn alt wide", "See custom order options"); custom.href = "#custom"; custom.onclick = () => qv.close(); box.appendChild(custom);
+    const left = makeSlider(WORKS.map(w => w.img), k, null, i => {
+      const w = WORKS[i]; cat.textContent = w.type || "Our work"; h.textContent = w.title || ""; d.textContent = w.desc || "";
+      ask.textContent = "Want one like this?"; ask.href = wa(`Hi Bloomstitch, I'd like something like your "${w.title || "design"}". Can you make one for me?`);
+    });
+    const x = el("button", "close", "✕"); x.setAttribute("aria-label", "Close"); x.onclick = () => qv.close();
+    wrap.append(left, box); qv.append(wrap, x); qv.showModal();
+  }
+
   // ---------- quick view (also opens from a share link like #product-3) ----------
   const qv = $("qv");
   function openQV(p){
     qv.innerHTML = "";
     const s = subOf(p);
     const wrap = el("div", "qv");
-    const th = el("div", "thumb stitch"); th.appendChild(thumbInner(p, false));
-    const left = el("div", "gal"); left.appendChild(th);
-    const pics = [p.img, p.img2, ...(p.photos || [])].filter(Boolean);
-    if (pics.length > 1) {
-      const strip = el("div", "strip");
-      pics.forEach((src, k) => {
-        const b = el("button"); b.setAttribute("aria-label", `Photo ${k + 1} of ${pics.length}`); b.setAttribute("aria-pressed", k === 0);
-        const im = el("img"); im.src = src; im.alt = ""; im.loading = "lazy"; b.appendChild(im);
-        b.onclick = () => {
-          const main = th.querySelector("img"); if (main) main.src = src;
-          strip.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-        };
-        strip.appendChild(b);
-      });
-      left.appendChild(strip);
-    }
+    const left = makeSlider(picsOf(p), 0, thumbInner(p, false));
     const box = el("div", "stack");
     box.appendChild(el("span", "cat", s.name)).style.marginTop = "0";
     const badge = p.soldOut ? "Sold out" : p.tag;

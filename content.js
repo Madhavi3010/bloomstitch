@@ -128,3 +128,28 @@ const PRODUCTS = [
   { id: 7, name: "Clay floral earrings",  sub: "jewellery",       price: 449,  best: true, tag: "Bestseller", desc: "Lightweight flower earrings, sealed for shine.", emoji: "🌸", img: "", colors: ["Pink", "Yellow", "White"] },
   { id: 8, name: "Clay pendant",          sub: "jewellery",       price: 599,  desc: "A small hand-shaped pendant on an adjustable cord.", emoji: "💎", img: "" }
 ];
+
+
+/* =====================================================================
+   11. OUR WORK (photo gallery)
+   =====================================================================
+   Pieces you have made, shown as a photo grid. Customers tap one to see
+   it bigger, then "Want one like this?" opens WhatsApp.
+   To ADD: copy a line, change the photo and title.  To REMOVE: delete the line.
+   To hide the whole section: delete every line (keep the [ ]).
+
+   img    photo file, e.g. "images/my-piece.jpg"  (square photos look best)
+   title  short name shown on the photo
+   type   optional small label, e.g. "Fabric painting"
+   desc   optional one line
+   ===================================================================== */
+
+const WORK = [
+  { img: "images/sweatshirt-back.jpg",         title: "Pink panther sweatshirt", type: "Fabric painting", desc: "Hand-painted on the back of a mint sweatshirt." },
+  { img: "images/sweatshirt-detective-closeup.jpg", title: "Detective with paw prints", type: "Fabric painting", desc: "The front of the same sweatshirt." },
+  { img: "images/work-minnie-jeans.jpg",       title: "Minnie on a jeans pocket", type: "Fabric painting", desc: "Painted on the back pocket of jeans." },
+  { img: "images/work-pluto-jeans.jpg",        title: "Pluto on jeans",           type: "Fabric painting", desc: "Painted on the front of jeans." },
+  { img: "images/work-superman-jacket.jpg",    title: "Superman denim jacket",    type: "Fabric painting", desc: "Painted on a denim jacket pocket." },
+  { img: "images/work-avengers-denim.jpg",     title: "Avengers on white denim",  type: "Fabric painting", desc: "Painted on a white denim jacket." },
+  { img: "images/work-ironman-tee.jpg",        title: "Iron Man T-shirt",         type: "Fabric painting", desc: "Painted on a red T-shirt." }
+];
