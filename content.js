@@ -134,6 +134,13 @@ const PRODUCTS = [
   { id: 20, name: "Seashell clay earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Pink seashell studs with ridged detail, made for beach days.", emoji: "🐚", img: "images/product/clay-seashell-earrings.jpg" },
   { id: 21, name: "Starfish clay earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Deep blue starfish studs with white dots and a silver shimmer.", emoji: "⭐", img: "images/product/clay-starfish-earrings.jpg" },
   { id: 22, name: "Superman clay rakhi",     sub: "jewellery", price: 0, tag: "Rakhi", desc: "A handmade clay Superman rakhi on a beaded thread, for your superhero brother.", emoji: "🎀", img: "images/product/clay-superman-rakhi.jpg" },
+  { id: 23, name: "Red hand-painted earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Round red drops with white hand-painted waves and dots. Light, bold and festive.", emoji: "🔴", img: "images/product/clay-red-round-earrings.jpg" },
+  { id: 24, name: "Black & red pearl earrings", sub: "jewellery", price: 0, tag: "New", desc: "Half-moon drops in black and red with gold dots and white pearl danglers.", emoji: "🌙", img: "images/product/clay-black-red-pearl-earrings.jpg" },
+  { id: 25, name: "Tulip pearl earrings",       sub: "jewellery", price: 0, tag: "New", desc: "Pink tulip buds edged in gold, finished with a pearl drop.", emoji: "🌷", img: "images/product/clay-tulip-pearl-earrings.jpg" },
+  { id: 26, name: "Blue shell pearl earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Royal blue ridged shells with shimmer, a pearl and gold hooks.", emoji: "🐚", img: "images/product/clay-blue-shell-pearl-earrings.jpg" },
+  { id: 27, name: "Green sunburst earrings",    sub: "jewellery", price: 0, tag: "New", desc: "Metallic green half-moons with a white hand-painted sun.", emoji: "☀️", img: "images/product/clay-green-sun-earrings.jpg" },
+  { id: 28, name: "Swirl clay earrings",        sub: "jewellery", price: 0, tag: "New", desc: "Soft blue swirl studs with a pink spiral.", emoji: "🌀", img: "images/product/clay-swirl-earrings.jpg" },
+  { id: 29, name: "Octopus clay earrings",      sub: "jewellery", price: 0, tag: "New", desc: "Cute purple octopus studs with googly eyes and silver curls.", emoji: "🐙", img: "images/product/clay-octopus-earrings.jpg" },
 ];
 
 
@@ -166,5 +173,12 @@ const WORK = [
   { img: "images/clay-grape-earrings.jpg",      title: "Grape earrings",           type: "Clay jewellery", desc: "Purple grape bunch studs." },
   { img: "images/clay-seashell-earrings.jpg",   title: "Seashell earrings",        type: "Clay jewellery", desc: "Pink seashell studs." },
   { img: "images/clay-starfish-earrings.jpg",   title: "Starfish earrings",        type: "Clay jewellery", desc: "Blue starfish studs with shimmer." },
-  { img: "images/clay-superman-rakhi.jpg",      title: "Superman rakhi",           type: "Clay jewellery", desc: "Clay rakhi on a beaded thread." }
+  { img: "images/clay-superman-rakhi.jpg",      title: "Superman rakhi",           type: "Clay jewellery", desc: "Clay rakhi on a beaded thread." },
+  { img: "images/clay-red-round-earrings.jpg",        title: "Red hand-painted earrings",  type: "Clay jewellery" },
+  { img: "images/clay-black-red-pearl-earrings.jpg",  title: "Black & red pearl earrings", type: "Clay jewellery" },
+  { img: "images/clay-tulip-pearl-earrings.jpg",      title: "Tulip pearl earrings",       type: "Clay jewellery" },
+  { img: "images/clay-blue-shell-pearl-earrings.jpg", title: "Blue shell pearl earrings",  type: "Clay jewellery" },
+  { img: "images/clay-green-sun-earrings.jpg",        title: "Green sunburst earrings",    type: "Clay jewellery" },
+  { img: "images/clay-swirl-earrings.jpg",            title: "Swirl earrings",             type: "Clay jewellery" },
+  { img: "images/clay-octopus-earrings.jpg",          title: "Octopus earrings",           type: "Clay jewellery" }
 ];
