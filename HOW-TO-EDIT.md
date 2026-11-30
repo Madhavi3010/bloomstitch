@@ -60,6 +60,9 @@ Your website lives in your GitHub account, so nothing is stored only on your com
 ### Change a price
 Find the product and change the number: `price: 799` → `price: 849`
 
+### Don't have a price yet?
+Write `price: 0`. The product shows **"Price on request"** and customers can ask you on WhatsApp.
+
 ### Put a product on sale
 Add the old price: `price: 649, oldPrice: 799,`
 The old price shows with a line through it.
@@ -105,6 +108,7 @@ Add `tag: "New",` or `tag: "Bestseller",` or `tag: "Only 2 left",`
 - Products: **square** photos (for example 1000 × 1000) in good daylight.
 - Keep each photo under about 300 KB so the site loads fast on phones. You can shrink photos for free at squoosh.app.
 - `img2` is a second photo that appears when someone hovers over the product.
+- `photos: ["images/a.jpg", "images/b.jpg"]` adds more photos. Customers tap through them when they open the product.
 - Photos you can also set: `HERO_IMAGE` (wide, top of page), `img` in `LINES` (big craft tiles), `img` in `SUBS` (custom order cards), `ABOUT_IMAGE` (you or your studio).
 - To show a photo when your link is shared on WhatsApp or Instagram, add a photo named `share.jpg` (1200 × 630) to the `images` folder.
 

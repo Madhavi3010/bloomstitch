@@ -150,7 +150,7 @@
   .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px}
   .price{font-weight:700;font-size:1.1rem}
   .price s{color:var(--muted);font-weight:400;font-size:.9rem;margin-left:4px}
-  .add{background:var(--ac);color:#fff;padding:8px 16px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:.9rem}
+  .add{white-space:nowrap;background:var(--ac);color:#fff;padding:8px 16px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:.9rem}
   .add:hover{filter:brightness(.88)}
   .add:disabled{background:var(--muted);cursor:not-allowed}
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
@@ -242,6 +242,11 @@
   .qv h3{font-size:1.7rem;margin-bottom:6px;padding-right:30px}
   .qv .stack{display:grid;gap:12px;align-content:start}
   .close{position:absolute;top:10px;right:12px;background:var(--lav);border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1.1rem;z-index:2}
+  .gal{display:grid;gap:10px;align-content:start}
+  .strip{display:flex;gap:8px;overflow-x:auto}
+  .strip button{flex:0 0 64px;height:64px;padding:0;border:2px solid var(--lav);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--lav)}
+  .strip button[aria-pressed="true"]{border-color:var(--thread)}
+  .strip img{width:100%;height:100%;object-fit:cover}
   .share{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.9rem;justify-self:start;padding:0}
 
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:8px 8px 8px 20px;border-radius:999px;transition:transform .25s;z-index:50;font-weight:500;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
@@ -670,11 +675,17 @@
     card.appendChild(el("h3", "", p.name));
     card.appendChild(el("p", "", p.desc));
     const row = el("div", "row");
-    const pr = el("span", "price", inr(p.price));
-    if (p.oldPrice) pr.appendChild(el("s", "", inr(p.oldPrice)));
-    const add = el("button", "add", p.soldOut ? "Sold out" : "Add to cart");
-    add.disabled = !!p.soldOut;
-    add.onclick = () => p.colors ? openQV(p) : addToCart(p, "", 1);
+    const pr = el("span", "price", p.price ? inr(p.price) : "Price on request");
+    if (p.oldPrice && p.price) pr.appendChild(el("s", "", inr(p.oldPrice)));
+    if (!p.price) pr.style.fontSize = ".95rem";
+    let add;
+    if (!p.price && !p.soldOut) {
+      add = el("a", "add", "Ask price"); add.href = wa(`Hi Bloomstitch, what is the price of: ${p.name}?`); add.target = "_blank"; add.rel = "noopener"; add.style.textDecoration = "none";
+    } else {
+      add = el("button", "add", p.soldOut ? "Sold out" : "Add to cart");
+      add.disabled = !!p.soldOut;
+      add.onclick = () => p.colors ? openQV(p) : addToCart(p, "", 1);
+    }
     row.append(pr, add); card.appendChild(row);
     return card;
   }
@@ -722,14 +733,29 @@
     const s = subOf(p);
     const wrap = el("div", "qv");
     const th = el("div", "thumb stitch"); th.appendChild(thumbInner(p, false));
+    const left = el("div", "gal"); left.appendChild(th);
+    const pics = [p.img, p.img2, ...(p.photos || [])].filter(Boolean);
+    if (pics.length > 1) {
+      const strip = el("div", "strip");
+      pics.forEach((src, k) => {
+        const b = el("button"); b.setAttribute("aria-label", `Photo ${k + 1} of ${pics.length}`); b.setAttribute("aria-pressed", k === 0);
+        const im = el("img"); im.src = src; im.alt = ""; im.loading = "lazy"; b.appendChild(im);
+        b.onclick = () => {
+          const main = th.querySelector("img"); if (main) main.src = src;
+          strip.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+        };
+        strip.appendChild(b);
+      });
+      left.appendChild(strip);
+    }
     const box = el("div", "stack");
     box.appendChild(el("span", "cat", s.name)).style.marginTop = "0";
     const badge = p.soldOut ? "Sold out" : p.tag;
     if (badge) box.appendChild(el("span", "tag" + (p.soldOut ? " out" : ""), badge));
     box.appendChild(el("h3", "", p.name));
-    const pr = el("div", "price", inr(p.price)); if (p.oldPrice) pr.appendChild(el("s", "", inr(p.oldPrice))); box.appendChild(pr);
+    const pr = el("div", "price", p.price ? inr(p.price) : "Price on request"); if (p.oldPrice && p.price) pr.appendChild(el("s", "", inr(p.oldPrice))); box.appendChild(pr);
     box.appendChild(el("p", "note", p.desc));
-    if (!p.soldOut) {
+    if (!p.soldOut && p.price) {
       let sel = null;
       if (p.colors) {
         const l = el("label", "", "Colour"); sel = el("select");
@@ -740,7 +766,7 @@
       add.onclick = () => { addToCart(p, sel ? sel.value : "", Math.max(1, Math.min(20, parseInt(qi.value) || 1))); qv.close(); };
       box.appendChild(add);
     }
-    const ask = el("a", "btn alt wide", p.soldOut ? "Ask when it is back" : "Ask about this piece"); ask.target = "_blank"; ask.rel = "noopener";
+    const ask = el("a", "btn " + (!p.price && !p.soldOut ? "wa" : "alt") + " wide", p.soldOut ? "Ask when it is back" : (p.price ? "Ask about this piece" : "Ask price on WhatsApp")); ask.target = "_blank"; ask.rel = "noopener";
     ask.href = wa(`Hi Bloomstitch, I have a question about: ${p.name}`);
     box.appendChild(ask);
     const share = el("button", "share", "Copy link to this product");
@@ -750,7 +776,7 @@
     };
     box.appendChild(share);
     const x = el("button", "close", "✕"); x.setAttribute("aria-label", "Close"); x.onclick = () => qv.close();
-    wrap.append(th, box); qv.append(wrap, x); qv.showModal();
+    wrap.append(left, box); qv.append(wrap, x); qv.showModal();
   }
   qv.addEventListener("click", e => { if (e.target === qv) qv.close(); });
   qv.addEventListener("close", () => { if (/^#product-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); });
@@ -781,7 +807,7 @@
   function renderCart(){
     const box = $("items"); box.innerHTML = "";
     let subtotal = 0, n = 0;
-    cart = cart.filter(i => PRODUCTS.some(p => p.id === i.id && !p.soldOut));
+    cart = cart.filter(i => PRODUCTS.some(p => p.id === i.id && !p.soldOut && p.price));
     if (!cart.length) {
       const e = el("div", "empty"); e.appendChild(el("p", "", "Your cart is empty."));
       const b = el("button", "btn alt", "Browse the shop"); b.onclick = () => { setCart(false); goTo("shop"); };

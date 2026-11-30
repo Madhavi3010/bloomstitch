@@ -67,7 +67,7 @@ const CONFIG = {
   ],
 
   // ---------- 7. OUR STORY -----------------------------------------------
-  ABOUT_IMAGE: "",             // Optional photo of you or your workspace, e.g. "images/me.jpg"
+  ABOUT_IMAGE: "images/about-madhavi.jpg",             // Optional photo of you or your workspace, e.g. "images/me.jpg"
   ABOUT_TEXT: "Bloomstitch began at a kitchen table with a paintbrush, a needle and a lump of clay. Today it is a small studio making pieces that feel personal: painted, stitched and shaped by hand, one at a time.",
 
   // ---------- 8. CUSTOMER REVIEWS ----------------------------------------
@@ -100,6 +100,7 @@ const CONFIG = {
    name      product name
    sub       product type: "fabric-painting", "embroidery", "lippan" or "jewellery"
    price     price in rupees, numbers only (no ₹ and no commas)
+             write 0 to show "Price on request" (customers ask on WhatsApp)
    desc      one short line about the product
 
    OPTIONAL (leave out if not needed):
@@ -109,10 +110,15 @@ const CONFIG = {
    colors    list of colour choices, e.g. ["Pink", "Blue"]
    img       main photo, e.g. "images/tote.jpg"  (leave "" to show the emoji)
    img2      second photo, shown when the mouse hovers
+   photos    more photos for the product gallery, e.g. ["images/a.jpg", "images/b.jpg"]
    soldOut   true = shows "Sold out" and cannot be added to the cart
    ===================================================================== */
 
 const PRODUCTS = [
+  { id: 9, name: "Hand-painted cartoon sweatshirt", sub: "fabric-painting", price: 0, tag: "New", best: true,
+    desc: "Mint sweatshirt, hand-painted with a pink panther on the back and a detective following paw prints on the front.",
+    emoji: "👕", img: "images/sweatshirt-back.jpg", img2: "images/sweatshirt-front.jpg",
+    photos: ["images/sweatshirt-panther-closeup.jpg", "images/sweatshirt-detective-closeup.jpg"] },
   { id: 1, name: "Hand-painted tote bag", sub: "fabric-painting", price: 799,  oldPrice: 999, tag: "Bestseller", best: true, desc: "A sturdy cotton tote with a floral design painted by hand.", emoji: "👜", img: "", colors: ["Pink", "Blue", "Natural"] },
   { id: 2, name: "Painted dupatta",       sub: "fabric-painting", price: 1499, desc: "Soft dupatta with a hand-painted border.", emoji: "🧣", img: "" },
   { id: 3, name: "Embroidered hoop art",  sub: "embroidery",      price: 649,  best: true, desc: "A 6 inch hoop of stitched flowers, ready to hang.", emoji: "🌼", img: "", colors: ["Cream", "Sage", "Lavender"] },
