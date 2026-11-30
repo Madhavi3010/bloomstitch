@@ -126,8 +126,8 @@ const PRODUCTS = [
   { id: 14, name: "Iron Man T-shirt",         sub: "fabric-painting", price: 0, desc: "Iron Man hand-painted on a red T-shirt.", emoji: "👕", img: "images/work-ironman-tee.jpg" },
   { id: 3, name: "Embroidered hoop art",  sub: "embroidery",      price: 649,  best: true, desc: "A 6 inch hoop of stitched flowers, ready to hang.", emoji: "🌼", img: "", colors: ["Cream", "Sage", "Lavender"] },
   { id: 4, name: "Embroidered name patch", sub: "embroidery",     price: 349,  tag: "New", desc: "Any name, stitched in your favourite colour.", emoji: "🧵", img: "" },
-  { id: 5, name: "Lippan art nameplate",  sub: "lippan",          price: 1799, best: true, desc: "Clay and mirror nameplate for your front door.", emoji: "🪞", img: "" },
-  { id: 6, name: "Lippan wall piece",     sub: "lippan",          price: 2499, desc: "A round mirror-work piece that catches the light.", emoji: "✨", img: "", soldOut: true },
+  { id: 15, name: "Radhe Radhe Lippan panel", sub: "lippan", price: 0, tag: "New", best: true, desc: "Radha and Krishna in raised clay outlines with mirror work and a mirror border.", emoji: "🪞", img: "images/lippan-radha-krishna.jpg" },
+  { id: 16, name: "Lotus Lippan coaster",     sub: "lippan", price: 0, tag: "New", desc: "A palm-sized round lotus in red and orange with tiny mirrors.", emoji: "🪷", img: "images/lippan-lotus-round.jpg" },
   { id: 7, name: "Clay floral earrings",  sub: "jewellery",       price: 449,  best: true, tag: "Bestseller", desc: "Lightweight flower earrings, sealed for shine.", emoji: "🌸", img: "", colors: ["Pink", "Yellow", "White"] },
   { id: 8, name: "Clay pendant",          sub: "jewellery",       price: 599,  desc: "A small hand-shaped pendant on an adjustable cord.", emoji: "💎", img: "" }
 ];
@@ -154,5 +154,7 @@ const WORK = [
   { img: "images/work-pluto-jeans.jpg",        title: "Pluto on jeans",           type: "Fabric painting", desc: "Painted on the front of jeans." },
   { img: "images/work-superman-jacket.jpg",    title: "Superman denim jacket",    type: "Fabric painting", desc: "Painted on a denim jacket pocket." },
   { img: "images/work-avengers-denim.jpg",     title: "Avengers on white denim",  type: "Fabric painting", desc: "Painted on a white denim jacket." },
-  { img: "images/work-ironman-tee.jpg",        title: "Iron Man T-shirt",         type: "Fabric painting", desc: "Painted on a red T-shirt." }
+  { img: "images/work-ironman-tee.jpg",        title: "Iron Man T-shirt",         type: "Fabric painting", desc: "Painted on a red T-shirt." },
+  { img: "images/lippan-radha-krishna.jpg",    title: "Radhe Radhe Lippan panel", type: "Lippan art", desc: "Radha and Krishna with mirror work." },
+  { img: "images/lippan-lotus-round.jpg",      title: "Lotus Lippan coaster",     type: "Lippan art", desc: "Round lotus with tiny mirrors." }
 ];
