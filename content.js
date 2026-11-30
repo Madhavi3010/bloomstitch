@@ -119,16 +119,17 @@ const PRODUCTS = [
     desc: "Mint sweatshirt, hand-painted with a pink panther on the back and a detective following paw prints on the front.",
     emoji: "👕", img: "images/sweatshirt-back.jpg", img2: "images/sweatshirt-front.jpg",
     photos: ["images/sweatshirt-panther-closeup.jpg", "images/sweatshirt-detective-closeup.jpg"] },
+  { id: 17, name: "Peacock feather & flute painting", sub: "fabric-painting", price: 0, tag: "New", best: true, desc: "A peacock feather and bansuri hand-painted on soft pink fabric, finished with tiny pearls.", emoji: "🪶", img: "images/fabric-peacock-flute.jpg" },
   { id: 10, name: "Minnie jeans pocket",      sub: "fabric-painting", price: 0, tag: "New", desc: "Minnie hand-painted on the back pocket of your jeans.", emoji: "👖", img: "images/work-minnie-jeans.jpg" },
   { id: 11, name: "Pluto painted jeans",      sub: "fabric-painting", price: 0, desc: "Pluto hand-painted on the front of your jeans.", emoji: "👖", img: "images/work-pluto-jeans.jpg" },
   { id: 12, name: "Superman denim jacket",    sub: "fabric-painting", price: 0, desc: "The Superman logo hand-painted on a denim jacket pocket.", emoji: "🧥", img: "images/work-superman-jacket.jpg" },
   { id: 13, name: "Avengers white denim",     sub: "fabric-painting", price: 0, desc: "The Avengers logo hand-painted on a white denim jacket.", emoji: "🧥", img: "images/work-avengers-denim.jpg" },
   { id: 14, name: "Iron Man T-shirt",         sub: "fabric-painting", price: 0, desc: "Iron Man hand-painted on a red T-shirt.", emoji: "👕", img: "images/work-ironman-tee.jpg" },
-  { id: 3, name: "Embroidered hoop art",  sub: "embroidery",      price: 649,  best: true, desc: "A 6 inch hoop of stitched flowers, ready to hang.", emoji: "🌼", img: "", colors: ["Cream", "Sage", "Lavender"] },
+  { id: 3, name: "Embroidered hoop art",  sub: "embroidery",      price: 649,  desc: "A 6 inch hoop of stitched flowers, ready to hang.", emoji: "🌼", img: "", colors: ["Cream", "Sage", "Lavender"] },
   { id: 4, name: "Embroidered name patch", sub: "embroidery",     price: 349,  tag: "New", desc: "Any name, stitched in your favourite colour.", emoji: "🧵", img: "" },
   { id: 15, name: "Radhe Radhe Lippan panel", sub: "lippan", price: 0, tag: "New", best: true, desc: "Radha and Krishna in raised clay outlines with mirror work and a mirror border.", emoji: "🪞", img: "images/lippan-radha-krishna.jpg" },
   { id: 16, name: "Lotus Lippan coaster",     sub: "lippan", price: 0, tag: "New", desc: "A palm-sized round lotus in red and orange with tiny mirrors.", emoji: "🪷", img: "images/lippan-lotus-round.jpg" },
-  { id: 7, name: "Clay floral earrings",  sub: "jewellery",       price: 449,  best: true, tag: "Bestseller", desc: "Lightweight flower earrings, sealed for shine.", emoji: "🌸", img: "", colors: ["Pink", "Yellow", "White"] },
+  { id: 7, name: "Clay floral earrings",  sub: "jewellery",       price: 449,  tag: "Bestseller", desc: "Lightweight flower earrings, sealed for shine.", emoji: "🌸", img: "", colors: ["Pink", "Yellow", "White"] },
   { id: 8, name: "Clay pendant",          sub: "jewellery",       price: 599,  desc: "A small hand-shaped pendant on an adjustable cord.", emoji: "💎", img: "" }
 ];
 
@@ -150,6 +151,7 @@ const PRODUCTS = [
 const WORK = [
   { img: "images/sweatshirt-back.jpg",         title: "Pink panther sweatshirt", type: "Fabric painting", desc: "Hand-painted on the back of a mint sweatshirt." },
   { img: "images/sweatshirt-detective-closeup.jpg", title: "Detective with paw prints", type: "Fabric painting", desc: "The front of the same sweatshirt." },
+  { img: "images/fabric-peacock-flute.jpg",    title: "Peacock feather & flute",  type: "Fabric painting", desc: "Painted on pink fabric with tiny pearls." },
   { img: "images/work-minnie-jeans.jpg",       title: "Minnie on a jeans pocket", type: "Fabric painting", desc: "Painted on the back pocket of jeans." },
   { img: "images/work-pluto-jeans.jpg",        title: "Pluto on jeans",           type: "Fabric painting", desc: "Painted on the front of jeans." },
   { img: "images/work-superman-jacket.jpg",    title: "Superman denim jacket",    type: "Fabric painting", desc: "Painted on a denim jacket pocket." },
