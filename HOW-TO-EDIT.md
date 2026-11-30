@@ -6,6 +6,7 @@ Leave `index.html` alone. It runs the website.
 ```
 bloomstitch/
 ├── index.html      ← the website (do not edit)
+├── README.md       ← short summary shown on GitHub
 ├── content.js      ← YOUR text, prices, products, photos (edit this)
 ├── images/         ← put your photos here
 └── HOW-TO-EDIT.md  ← this guide
@@ -26,13 +27,19 @@ bloomstitch/
 
 ---
 
-## How to open and save the file
+## How to edit (from any computer or phone)
 
-- **Windows:** right-click `content.js`, then **Open with > Notepad**.
-- **Mac:** right-click, then **Open With > TextEdit**. In TextEdit, open **Format > Make Plain Text** first.
-- Better, and free: install **VS Code** (code.visualstudio.com). It colours the text so mistakes are easy to spot.
+Your website lives in your GitHub account, so nothing is stored only on your computer.
 
-After saving, refresh the website in your browser to see the change.
+1. Sign in at **github.com** and open your **bloomstitch** repository.
+2. Click **`content.js`**, then click the **pencil icon ✏️** (top right of the file).
+3. Make your change.
+4. Click the green **Commit changes** button, then **Commit changes** again.
+5. Wait about 1 minute, then refresh your website. Your change is live.
+
+**Made a mistake?** Every save is kept. On the `content.js` page, click **History** to see older versions, open one, and copy its text back.
+
+**Add photos:** open the **images** folder, click **Add file → Upload files**, drag your photos in, then click **Commit changes**.
 
 ---
 
@@ -44,7 +51,7 @@ After saving, refresh the website in your browser to see the change.
 | Every item in a list ends with a comma | `{ ... },` | `{ ... }` *(followed by another item)* |
 | Prices are plain numbers | `price: 599` | `price: "₹599"` |
 
-**Something broke?** If you see a red box saying *"content.js has a mistake"*, press **Ctrl+Z** (Mac: **Cmd+Z**) to undo your last change, save, and refresh.
+**Something broke?** If the website shows a red box saying *"content.js has a typing mistake"*, it tells you the line number. Fix that line on GitHub, or open **History** and go back to the last working version.
 
 ---
 
@@ -134,21 +141,18 @@ No payment happens on the website, so there is nothing to set up.
 
 ---
 
-## Putting the website online (free)
+## Your website address
 
-**Easiest: Netlify Drop**
-1. Go to **app.netlify.com/drop**
-2. Drag the whole `bloomstitch` folder onto the page
-3. You get a link straight away. Create a free account to keep it and pick a name.
-4. To update the site later, drag the folder again.
+The site is published free by **GitHub Pages** at:
+`https://YOUR-USERNAME.github.io/bloomstitch/`
 
-**Other free options:** GitHub Pages, Cloudflare Pages.
-**Your own name** (like bloomstitch.in) can be bought from any domain seller and connected in Netlify's settings.
+**Using your own name** (like bloomstitch.in): buy it from any domain seller, then in GitHub open **Settings → Pages → Custom domain** and follow the steps shown there.
 
 ---
 
 ## Quick checklist after each edit
 
+- [ ] Wait 1 minute after saving, then refresh
 - [ ] Page loads with no red box
 - [ ] No red "Setup note" bar at the top
 - [ ] New product shows in the Shop with the right photo and price

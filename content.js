@@ -20,8 +20,8 @@
 const CONFIG = {
 
   // ---------- 1. CONTACT -------------------------------------------------
-  WHATSAPP: "919999999999",   // Country code + number. No +, no spaces. India: 91 then your 10 digits.
-  EMAIL: "hello@yourmail.com", // Leave "" to hide
+  WHATSAPP: "919137598564",   // Country code + number. No +, no spaces. India: 91 then your 10 digits.
+  EMAIL: "moremadhavi157@gmail.com", // Leave "" to hide
   SOCIALS: [                   // Delete a line to hide it. Copy a line to add one.
     { name: "Instagram", url: "https://www.instagram.com/madhavi__more" }
   ],
