@@ -260,7 +260,8 @@
   .share{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.9rem;justify-self:start;padding:0}
 
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:8px 8px 8px 20px;border-radius:999px;transition:transform .25s;z-index:50;font-weight:500;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
-  .toast.on{transform:translate(-50%,0)}
+  .toast{visibility:hidden}
+  .toast.on{transform:translate(-50%,0);visibility:visible}
   .toast button{background:var(--thread);color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700;white-space:nowrap}
   .toast:not(.has-action){padding-right:20px}
 

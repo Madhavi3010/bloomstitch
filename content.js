@@ -56,7 +56,7 @@ const CONFIG = {
     { key: "fabric-painting", line: "fabric", name: "Fabric painting", emoji: "🎨", img: "", desc: "Hand-painted designs on fabric.", custom: "Painted designs on tote bags, dupattas, kurtas or your own fabric." },
     { key: "embroidery",      line: "fabric", name: "Embroidery",      emoji: "🪡", img: "", desc: "Thread work, stitched slowly.",    custom: "Embroidered hoops, names, flowers and keepsake gifts." },
     { key: "lippan",          line: "clay",   name: "Lippan art",      emoji: "🪞", img: "", desc: "Clay and mirror wall art.",        custom: "Lippan nameplates and wall pieces in your size and colours." },
-    { key: "jewellery",       line: "clay",   name: "Clay jewellery",  emoji: "🌸", img: "", desc: "Earrings and pendants in clay.",   custom: "Earrings and pendants in your colours, or a matching gift set." }
+    { key: "jewellery",       line: "clay",   name: "Clay jewellery",  emoji: "🌸", img: "", desc: "Earrings and rakhis in clay.",   custom: "Earrings in your favourite shapes and colours, or a custom clay rakhi." }
   ],
 
   // ---------- 6. WHY BLOOMSTITCH -----------------------------------------
@@ -129,8 +129,11 @@ const PRODUCTS = [
   { id: 4, name: "Embroidered name patch", sub: "embroidery",     price: 349,  tag: "New", desc: "Any name, stitched in your favourite colour.", emoji: "🧵", img: "" },
   { id: 15, name: "Radhe Radhe Lippan panel", sub: "lippan", price: 0, tag: "New", best: true, desc: "Radha and Krishna in raised clay outlines with mirror work and a mirror border.", emoji: "🪞", img: "images/product/lippan-radha-krishna.jpg" },
   { id: 16, name: "Lotus Lippan coaster",     sub: "lippan", price: 0, tag: "New", desc: "A palm-sized round lotus in red and orange with tiny mirrors.", emoji: "🪷", img: "images/product/lippan-lotus-round.jpg" },
-  { id: 7, name: "Clay floral earrings",  sub: "jewellery",       price: 449,  tag: "Bestseller", desc: "Lightweight flower earrings, sealed for shine.", emoji: "🌸", img: "", colors: ["Pink", "Yellow", "White"] },
-  { id: 8, name: "Clay pendant",          sub: "jewellery",       price: 599,  desc: "A small hand-shaped pendant on an adjustable cord.", emoji: "💎", img: "" }
+  { id: 18, name: "Sunflower clay earrings", sub: "jewellery", price: 0, tag: "New", best: true, desc: "Bright yellow sunflower studs with a textured centre, glossy finish.", emoji: "🌻", img: "images/product/clay-sunflower-earrings.jpg" },
+  { id: 19, name: "Grape clay earrings",     sub: "jewellery", price: 0, tag: "New", desc: "Purple grape bunch studs with green leaves. Light and playful.", emoji: "🍇", img: "images/product/clay-grape-earrings.jpg" },
+  { id: 20, name: "Seashell clay earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Pink seashell studs with ridged detail, made for beach days.", emoji: "🐚", img: "images/product/clay-seashell-earrings.jpg" },
+  { id: 21, name: "Starfish clay earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Deep blue starfish studs with white dots and a silver shimmer.", emoji: "⭐", img: "images/product/clay-starfish-earrings.jpg" },
+  { id: 22, name: "Superman clay rakhi",     sub: "jewellery", price: 0, tag: "Rakhi", desc: "A handmade clay Superman rakhi on a beaded thread, for your superhero brother.", emoji: "🎀", img: "images/product/clay-superman-rakhi.jpg" },
 ];
 
 
@@ -158,5 +161,10 @@ const WORK = [
   { img: "images/work-avengers-denim.jpg",     title: "Avengers on white denim",  type: "Fabric painting", desc: "Painted on a white denim jacket." },
   { img: "images/work-ironman-tee.jpg",        title: "Iron Man T-shirt",         type: "Fabric painting", desc: "Painted on a red T-shirt." },
   { img: "images/lippan-radha-krishna.jpg",    title: "Radhe Radhe Lippan panel", type: "Lippan art", desc: "Radha and Krishna with mirror work." },
-  { img: "images/lippan-lotus-round.jpg",      title: "Lotus Lippan coaster",     type: "Lippan art", desc: "Round lotus with tiny mirrors." }
+  { img: "images/lippan-lotus-round.jpg",      title: "Lotus Lippan coaster",     type: "Lippan art", desc: "Round lotus with tiny mirrors." },
+  { img: "images/clay-sunflower-earrings.jpg",  title: "Sunflower earrings",       type: "Clay jewellery", desc: "Yellow sunflower studs on our BloomStitch card." },
+  { img: "images/clay-grape-earrings.jpg",      title: "Grape earrings",           type: "Clay jewellery", desc: "Purple grape bunch studs." },
+  { img: "images/clay-seashell-earrings.jpg",   title: "Seashell earrings",        type: "Clay jewellery", desc: "Pink seashell studs." },
+  { img: "images/clay-starfish-earrings.jpg",   title: "Starfish earrings",        type: "Clay jewellery", desc: "Blue starfish studs with shimmer." },
+  { img: "images/clay-superman-rakhi.jpg",      title: "Superman rakhi",           type: "Clay jewellery", desc: "Clay rakhi on a beaded thread." }
 ];
