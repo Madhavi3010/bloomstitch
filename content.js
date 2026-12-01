@@ -161,29 +161,6 @@ const PRODUCTS = [
    ===================================================================== */
 
 const WORK = [
-  // ---- FABRIC PAINTING ----
-  { img: "images/sweatshirt-back.jpg",         title: "Pink panther sweatshirt", type: "Fabric painting", desc: "Hand-painted on the back of a mint sweatshirt." },
-  { img: "images/sweatshirt-detective-closeup.jpg", title: "Detective with paw prints", type: "Fabric painting", desc: "The front of the same sweatshirt." },
-  { img: "images/fabric-peacock-flute.jpg",    title: "Peacock feather & flute",  type: "Fabric painting", desc: "Painted on pink fabric with tiny pearls." },
-  { img: "images/work-minnie-jeans.jpg",       title: "Minnie on a jeans pocket", type: "Fabric painting", desc: "Painted on the back pocket of jeans." },
-  { img: "images/work-pluto-jeans.jpg",        title: "Pluto on jeans",           type: "Fabric painting", desc: "Painted on the front of jeans." },
-  { img: "images/work-superman-jacket.jpg",    title: "Superman denim jacket",    type: "Fabric painting", desc: "Painted on a denim jacket pocket." },
-  { img: "images/work-avengers-denim.jpg",     title: "Avengers on white denim",  type: "Fabric painting", desc: "Painted on a white denim jacket." },
-  { img: "images/work-ironman-tee.jpg",        title: "Iron Man T-shirt",         type: "Fabric painting", desc: "Painted on a red T-shirt." },
-  // ---- CLAY JEWELLERY ----
-  { img: "images/clay-sunflower-earrings.jpg",  title: "Sunflower earrings",       type: "Clay jewellery", desc: "Yellow sunflower studs on our BloomStitch card." },
-  { img: "images/clay-grape-earrings.jpg",      title: "Grape earrings",           type: "Clay jewellery", desc: "Purple grape bunch studs." },
-  { img: "images/clay-seashell-earrings.jpg",   title: "Seashell earrings",        type: "Clay jewellery", desc: "Pink seashell studs." },
-  { img: "images/clay-starfish-earrings.jpg",   title: "Starfish earrings",        type: "Clay jewellery", desc: "Blue starfish studs with shimmer." },
-  { img: "images/clay-superman-rakhi.jpg",      title: "Superman rakhi",           type: "Clay jewellery", desc: "Clay rakhi on a beaded thread." },
-  { img: "images/clay-red-round-earrings.jpg",        title: "Red hand-painted earrings",  type: "Clay jewellery" },
-  { img: "images/clay-black-red-pearl-earrings.jpg",  title: "Black & red pearl earrings", type: "Clay jewellery" },
-  { img: "images/clay-tulip-pearl-earrings.jpg",      title: "Tulip pearl earrings",       type: "Clay jewellery" },
-  { img: "images/clay-blue-shell-pearl-earrings.jpg", title: "Blue shell pearl earrings",  type: "Clay jewellery" },
-  { img: "images/clay-green-sun-earrings.jpg",        title: "Green sunburst earrings",    type: "Clay jewellery" },
-  { img: "images/clay-swirl-earrings.jpg",            title: "Swirl earrings",             type: "Clay jewellery" },
-  { img: "images/clay-octopus-earrings.jpg",          title: "Octopus earrings",           type: "Clay jewellery" },
-  // ---- LIPPAN ART ----
-  { img: "images/lippan-radha-krishna.jpg",    title: "Radhe Radhe Lippan panel", type: "Lippan art", desc: "Radha and Krishna with mirror work." },
-  { img: "images/lippan-lotus-round.jpg",      title: "Lotus Lippan coaster",     type: "Lippan art", desc: "Round lotus with tiny mirrors." }
+  // Empty, so the "Our work" section is hidden. Add photo lines here to bring it back, e.g.
+  // { img: "images/my-piece.jpg", title: "My piece", type: "Fabric painting" },
 ];
