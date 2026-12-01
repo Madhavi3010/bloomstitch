@@ -130,17 +130,17 @@ const PRODUCTS = [
   { id: 15, name: "Radhe Radhe Lippan panel", sub: "lippan", price: 0, tag: "New", best: true, desc: "Radha and Krishna in raised clay outlines with mirror work and a mirror border.", emoji: "🪞", img: "images/lippan-radha-krishna.jpg" },
   { id: 16, name: "Lotus Lippan coaster",     sub: "lippan", price: 0, tag: "New", desc: "A palm-sized round lotus in red and orange with tiny mirrors.", emoji: "🪷", img: "images/lippan-lotus-round.jpg" },
   { id: 18, name: "Sunflower clay earrings", sub: "jewellery", price: 0, tag: "New", best: true, desc: "Bright yellow sunflower studs with a textured centre, glossy finish.", emoji: "🌻", img: "images/clay-sunflower-earrings.jpg" },
-  { id: 19, name: "Grape clay earrings",     sub: "jewellery", price: 0, tag: "New", desc: "Purple grape bunch studs with green leaves. Light and playful.", emoji: "🍇", img: "images/clay-grape-earrings.jpg" },
-  { id: 20, name: "Seashell clay earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Pink seashell studs with ridged detail, made for beach days.", emoji: "🐚", img: "images/clay-seashell-earrings.jpg" },
-  { id: 21, name: "Starfish clay earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Deep blue starfish studs with white dots and a silver shimmer.", emoji: "⭐", img: "images/clay-starfish-earrings.jpg" },
+  { id: 19, name: "Grape clay earrings",     sub: "jewellery", price: 0, tag: "New", desc: "Purple grape bunch studs with green leaves. Light and playful.", emoji: "🍇", img: "images/model-grape-earrings.jpg", img2: "images/clay-grape-earrings.jpg" },
+  { id: 20, name: "Seashell clay earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Pink seashell studs with ridged detail, made for beach days.", emoji: "🐚", img: "images/model-seashell-earrings.jpg", img2: "images/clay-seashell-earrings.jpg" },
+  { id: 21, name: "Starfish clay earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Deep blue starfish studs with white dots and a silver shimmer.", emoji: "⭐", img: "images/model-starfish-earrings.jpg", img2: "images/clay-starfish-earrings.jpg" },
   { id: 22, name: "Superman clay rakhi",     sub: "jewellery", price: 0, tag: "Rakhi", desc: "A handmade clay Superman rakhi on a beaded thread, for your superhero brother.", emoji: "🎀", img: "images/clay-superman-rakhi.jpg" },
   { id: 23, name: "Red hand-painted earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Round red drops with white hand-painted waves and dots. Light, bold and festive.", emoji: "🔴", img: "images/clay-red-round-earrings.jpg" },
   { id: 24, name: "Black & red pearl earrings", sub: "jewellery", price: 0, tag: "New", desc: "Half-moon drops in black and red with gold dots and white pearl danglers.", emoji: "🌙", img: "images/clay-black-red-pearl-earrings.jpg" },
   { id: 25, name: "Tulip pearl earrings",       sub: "jewellery", price: 0, tag: "New", desc: "Pink tulip buds edged in gold, finished with a pearl drop.", emoji: "🌷", img: "images/clay-tulip-pearl-earrings.jpg" },
   { id: 26, name: "Blue shell pearl earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Royal blue ridged shells with shimmer, a pearl and gold hooks.", emoji: "🐚", img: "images/clay-blue-shell-pearl-earrings.jpg" },
   { id: 27, name: "Green sunburst earrings",    sub: "jewellery", price: 0, tag: "New", desc: "Metallic green half-moons with a white hand-painted sun.", emoji: "☀️", img: "images/clay-green-sun-earrings.jpg" },
-  { id: 28, name: "Swirl clay earrings",        sub: "jewellery", price: 0, tag: "New", desc: "Soft blue swirl studs with a pink spiral.", emoji: "🌀", img: "images/clay-swirl-earrings.jpg" },
-  { id: 29, name: "Octopus clay earrings",      sub: "jewellery", price: 0, tag: "New", desc: "Cute purple octopus studs with googly eyes and silver curls.", emoji: "🐙", img: "images/clay-octopus-earrings.jpg" },
+  { id: 28, name: "Swirl clay earrings",        sub: "jewellery", price: 0, tag: "New", desc: "Soft blue swirl studs with a pink spiral.", emoji: "🌀", img: "images/model-swirl-earrings.jpg", img2: "images/clay-swirl-earrings.jpg" },
+  { id: 29, name: "Octopus clay earrings",      sub: "jewellery", price: 0, tag: "New", desc: "Cute purple octopus studs with googly eyes and silver curls.", emoji: "🐙", img: "images/model-octopus-earrings.jpg", img2: "images/clay-octopus-earrings.jpg" },
 ];
 
 
