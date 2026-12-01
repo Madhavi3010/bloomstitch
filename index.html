@@ -275,6 +275,9 @@
   .pic-count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(20,10,30,.7);color:#fff;font-size:.85rem;font-weight:700;padding:2px 12px;border-radius:999px}
   .pics{position:absolute;right:8px;bottom:8px;background:rgba(20,10,30,.72);color:#fff;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px}
   .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .wgroup{margin-top:28px}
+  .wtitle{font-size:1.35rem;margin-bottom:14px;display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:2px dashed var(--paper)}
+  .wtitle small{font:500 .9rem "DM Sans",sans-serif;color:var(--muted)}
   .wk{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--lav)}
   .wk img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
   .wk:hover img{transform:scale(1.05)}
@@ -381,14 +384,6 @@
     </div>
   </section>
 
-  <section id="work" hidden>
-    <div class="wrap">
-      <h2>Our work</h2>
-      <p class="sub">Pieces we have painted. Tap one to see it bigger, or ask us to paint one like it for you.</p>
-      <div class="wgrid" id="workGrid"></div>
-    </div>
-  </section>
-
   <section id="shop">
     <div class="wrap wide">
       <h2>Shop</h2>
@@ -487,6 +482,13 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+  <section id="work" hidden>
+    <div class="wrap">
+      <h2>Our work</h2>
+      <p class="sub">A look at pieces we have made. Tap any photo to see it bigger, or ask us to make one like it for you.</p>
+      <div id="workGroups"></div>
     </div>
   </section>
 </main>
@@ -667,8 +669,8 @@
       li.append(b, menu); ul.appendChild(li);
     });
     if (PRODUCTS.some(p => p.best)) plain("Best sellers", "#best");
-    if (typeof WORK !== "undefined" && WORK.length) plain("Our work", "#work");
     plain("Custom orders", "#custom"); plain("Our story", "#about"); plain("Contact", "#contact");
+    if (typeof WORK !== "undefined" && WORK.length) plain("Our work", "#work");
     document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeDropdowns(); if (!e.target.closest("nav")) closeMenus(); });
     $("menuBtn").onclick = () => { const o = !ul.classList.contains("open"); ul.classList.toggle("open", o); $("menuBtn").setAttribute("aria-expanded", o); };
 
@@ -822,13 +824,23 @@
   }
 
   // ---------- our work gallery ----------
-  const WORKS = (typeof WORK !== "undefined" && Array.isArray(WORK)) ? WORK.filter(w => w && w.img) : [];
+  const WORK_ORDER = ["Fabric painting", "Clay jewellery", "Lippan art"];
+  const rank = t => { const i = WORK_ORDER.indexOf(t); return i < 0 ? WORK_ORDER.length : i; };
+  const WORKS = ((typeof WORK !== "undefined" && Array.isArray(WORK)) ? WORK.filter(w => w && w.img) : [])
+    .map((w, i) => ({ w, i })).sort((a, b) => rank(a.w.type) - rank(b.w.type) || a.i - b.i).map(x => x.w);
   $("work").hidden = !WORKS.length;
+  let lastType = null, grid = null;
   WORKS.forEach((w, k) => {
+    const type = w.type || "More of our work";
+    if (type !== lastType) {
+      const g = el("div", "wgroup"); const n = WORKS.filter(x => (x.type || "More of our work") === type).length;
+      const h = el("h3", "wtitle", type); h.appendChild(el("small", "", n + (n === 1 ? " piece" : " pieces")));
+      grid = el("div", "wgrid"); g.append(h, grid); $("workGroups").appendChild(g); lastType = type;
+    }
     const b = el("button", "wk"); b.setAttribute("aria-label", "View " + (w.title || "photo"));
     const im = el("img"); im.src = w.img; im.alt = w.title || ""; im.loading = "lazy"; b.appendChild(im);
     if (w.title) b.appendChild(el("span", "", w.title));
-    b.onclick = () => openWork(k); $("workGrid").appendChild(b);
+    b.onclick = () => openWork(k); grid.appendChild(b);
   });
   function openWork(k){
     qv.innerHTML = "";
