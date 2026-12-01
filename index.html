@@ -21,7 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=Lora:wght@500;600&display=swap" rel="stylesheet" />
 <script>
   // Apply saved light/dark choice before the page paints (prevents a flash)
   try { const t = JSON.parse(localStorage.getItem("bs-theme")); if (t) document.documentElement.dataset.theme = t; } catch {}
@@ -134,7 +134,7 @@
   .controls select{flex:1 1 150px;width:auto}
   .result-count{color:var(--muted);font-size:.92rem;margin-bottom:16px}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
   .card{--ac:var(--thread);background:var(--card);padding:10px 10px 14px;display:flex;flex-direction:column;border-color:var(--ac)}
   .card[data-line="clay"]{--ac:var(--clay)}
   .thumb{aspect-ratio:1;background:var(--lav);border-radius:12px;display:grid;place-items:center;font-size:4rem;overflow:hidden;border:0;width:100%;cursor:pointer;position:relative;padding:0}
@@ -154,6 +154,31 @@
   .add{white-space:nowrap;background:var(--ac);color:#fff;padding:8px 16px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:.9rem}
   .add:hover{filter:brightness(.88)}
   .add:disabled{background:var(--muted);cursor:not-allowed}
+  /* ---- product card (shop style) ---- */
+  .wrap.wide{max-width:1320px}
+  .pcard{position:relative;background:var(--card);border:1px solid rgba(180,140,90,.18);border-radius:16px;padding:12px 12px 16px;display:flex;flex-direction:column;box-shadow:0 4px 18px rgba(43,27,58,.07);transition:transform .25s,box-shadow .25s}
+  .pcard::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,transparent,#E6C072,transparent)}
+  .pcard:hover{transform:translateY(-4px);box-shadow:0 0 0 2px rgba(230,192,114,.45),0 16px 34px rgba(43,27,58,.14)}
+  .pcard .thumb{border-radius:12px;background:var(--lav)}
+  .pcard .thumb img{transition:transform .45s,opacity .25s}
+  .pcard:hover .thumb img:first-child{transform:scale(1.05)}
+  .badges{position:absolute;top:10px;left:10px;display:grid;gap:6px;justify-items:start;z-index:1}
+  .badges span{font:700 .78rem/1 'DM Sans',sans-serif;color:#fff;padding:6px 10px;border-radius:999px;letter-spacing:.02em;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .b-off{background:#B3172B}
+  .b-tag{background:#2E8B4E;text-transform:uppercase}
+  .b-out{background:#6B5C7A;text-transform:uppercase}
+  .pname{font-family:'Lora',Georgia,serif;font-variant:small-caps;font-weight:600;font-size:1.12rem;letter-spacing:.02em;line-height:1.3;margin:14px 0 2px;color:var(--ink)}
+  .pcat{color:var(--muted);font-size:.92rem}
+  .stock{color:#2E8B4E;font-weight:600;font-size:.92rem;margin-top:8px}
+  .stock.no{color:var(--muted)}
+  .pprice{margin:8px 0 12px;font-size:1.1rem;font-weight:700;color:#B3172B;flex:1;display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+  .pprice s{color:var(--muted);font-weight:400;font-size:.92rem}
+  .pprice.ask{color:var(--ink);font-size:1rem}
+  .pbtn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px;font-weight:700;font-size:.95rem;cursor:pointer;transition:filter .2s}
+  .pbtn:hover{filter:brightness(.9)}
+  .pbtn:disabled{background:var(--muted);cursor:not-allowed}
+  .pbtn.wa{background:var(--wa)}
+  .pcard.out .thumb img{filter:grayscale(.6);opacity:.75}
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
   .empty button{margin-top:12px}
 
@@ -294,6 +319,12 @@
     .card{padding:10px}
     .card h3{font-size:1rem}
     .card p{display:none}
+    .pcard{padding:8px 8px 12px}
+    .pname{font-size:.98rem;margin-top:10px}
+    .pcat,.stock{font-size:.82rem}
+    .pbtn{padding:10px 6px;font-size:.85rem}
+    .badges span{font-size:.7rem;padding:5px 8px}
+    .pbtn .long{display:none}
     .row{flex-direction:column;align-items:stretch}
     .add{width:100%}
   }
@@ -343,7 +374,7 @@
   </section>
 
   <section id="best" class="band">
-    <div class="wrap">
+    <div class="wrap wide">
       <h2>Best sellers</h2>
       <p class="sub">The pieces people ask for most.</p>
       <div class="grid" id="bestGrid"></div>
@@ -359,7 +390,7 @@
   </section>
 
   <section id="shop">
-    <div class="wrap">
+    <div class="wrap wide">
       <h2>Shop</h2>
       <p class="sub">Tap a product for details, or add it straight to your cart.</p>
       <div class="controls">
@@ -689,27 +720,33 @@
 
   function makeCard(p){
     const s = subOf(p);
-    const card = el("article", "card stitch" + (p.soldOut ? " out" : "")); card.dataset.line = s.line;
+    const card = el("article", "card pcard" + (p.soldOut ? " out" : "")); card.dataset.line = s.line;
     const t = el("button", "thumb"); t.setAttribute("aria-label", "View " + p.name); t.appendChild(thumbInner(p, true)); t.onclick = () => openQV(p);
     const nPics = picsOf(p).length; if (nPics > 1) t.appendChild(el("span", "pics", "📷 " + nPics));
-    card.appendChild(t);
-    card.appendChild(el("span", "cat", s.name));
-    const badge = p.soldOut ? "Sold out" : p.tag;
-    if (badge) card.appendChild(el("span", "tag" + (p.soldOut ? " out" : ""), badge));
-    card.appendChild(el("h3", "", p.name));
-    const row = el("div", "row");
-    const pr = el("span", "price", p.price ? inr(p.price) : "Price on request");
-    if (p.oldPrice && p.price) pr.appendChild(el("s", "", inr(p.oldPrice)));
-    if (!p.price) pr.style.fontSize = ".95rem";
-    let add;
-    if (!p.price && !p.soldOut) {
-      add = el("a", "add", "Ask price"); add.href = wa(`Hi Bloomstitch, what is the price of: ${p.name}?`); add.target = "_blank"; add.rel = "noopener"; add.style.textDecoration = "none";
-    } else {
-      add = el("button", "add", p.soldOut ? "Sold out" : "Add to cart");
-      add.disabled = !!p.soldOut;
-      add.onclick = () => p.colors ? openQV(p) : addToCart(p, "", 1);
+    const badges = el("div", "badges");
+    if (p.soldOut) badges.appendChild(el("span", "b-out", "Sold out"));
+    else {
+      if (p.oldPrice && p.price && p.oldPrice > p.price) badges.appendChild(el("span", "b-off", "-" + Math.round((1 - p.price / p.oldPrice) * 100) + "%"));
+      if (p.tag) badges.appendChild(el("span", "b-tag", p.tag));
     }
-    row.append(pr, add); card.appendChild(row);
+    if (badges.childElementCount) t.appendChild(badges);
+    card.appendChild(t);
+    const name = el("h3", "pname", p.name); card.appendChild(name);
+    card.appendChild(el("div", "pcat", s.name));
+    card.appendChild(el("div", "stock" + (p.soldOut ? " no" : ""), p.soldOut ? "Currently sold out" : "✓ Available to order"));
+    const pr = el("div", "pprice" + (p.price ? "" : " ask"));
+    if (p.price) { if (p.oldPrice) pr.appendChild(el("s", "", inr(p.oldPrice))); pr.appendChild(document.createTextNode(inr(p.price))); }
+    else pr.textContent = "Price on request";
+    card.appendChild(pr);
+    let btn;
+    if (!p.price && !p.soldOut) {
+      btn = el("a", "pbtn wa", "Ask price"); btn.appendChild(el("span", "long", " on WhatsApp")); btn.href = wa(`Hi Bloomstitch, what is the price of: ${p.name}?`); btn.target = "_blank"; btn.rel = "noopener";
+    } else {
+      btn = el("button", "pbtn", p.soldOut ? "Sold out" : (p.colors ? "Choose options" : "Add to Cart"));
+      btn.disabled = !!p.soldOut;
+      btn.onclick = () => p.colors ? openQV(p) : addToCart(p, "", 1);
+    }
+    card.appendChild(btn);
     return card;
   }
 
