@@ -134,16 +134,17 @@
   .controls select{flex:1 1 150px;width:auto}
   .result-count{color:var(--muted);font-size:.92rem;margin-bottom:16px}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-  .card{--ac:var(--thread);background:var(--card);padding:14px;display:flex;flex-direction:column;border-color:var(--ac)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .card{--ac:var(--thread);background:var(--card);padding:10px 10px 14px;display:flex;flex-direction:column;border-color:var(--ac)}
   .card[data-line="clay"]{--ac:var(--clay)}
   .thumb{aspect-ratio:1;background:var(--lav);border-radius:12px;display:grid;place-items:center;font-size:4rem;overflow:hidden;border:0;width:100%;cursor:pointer;position:relative;padding:0}
   .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb img.whole{object-fit:contain}
   .thumb img+img{position:absolute;inset:0;opacity:0;transition:opacity .25s}
   .thumb:hover img+img{opacity:1}
   .card.out .thumb{filter:grayscale(.6);opacity:.7}
   .cat{color:var(--ac);font-weight:700;font-size:.85rem;margin-top:12px}
-  .card h3{font-size:1.15rem;margin:2px 0 2px}
+  .card h3{font-size:1.15rem;margin:2px 0 2px;flex:1}
   .card p{color:var(--muted);font-size:.95rem;flex:1}
   .tag{display:inline-block;font-size:.8rem;background:var(--sage);color:#fff;border-radius:999px;padding:1px 10px;margin-bottom:6px;width:fit-content}
   .tag.out{background:var(--muted)}
@@ -678,6 +679,7 @@
     const frag = document.createDocumentFragment();
     if (p.img) {
       const i = el("img"); i.src = p.img; i.alt = p.name; i.loading = "lazy";
+      i.onload = () => { if (i.naturalWidth / i.naturalHeight > 1.15) i.classList.add("whole"); };
       i.onerror = () => { i.replaceWith(document.createTextNode(p.emoji || "🌸")); console.warn("Photo not found:", p.img); };
       frag.appendChild(i);
       if (hover && p.img2) { const j = el("img"); j.src = p.img2; j.alt = ""; j.loading = "lazy"; j.onerror = () => j.remove(); frag.appendChild(j); }
@@ -695,7 +697,6 @@
     const badge = p.soldOut ? "Sold out" : p.tag;
     if (badge) card.appendChild(el("span", "tag" + (p.soldOut ? " out" : ""), badge));
     card.appendChild(el("h3", "", p.name));
-    card.appendChild(el("p", "", p.desc));
     const row = el("div", "row");
     const pr = el("span", "price", p.price ? inr(p.price) : "Price on request");
     if (p.oldPrice && p.price) pr.appendChild(el("s", "", inr(p.oldPrice)));
@@ -754,6 +755,7 @@
     const left = el("div", "gal"), th = el("div", "thumb stitch"); left.appendChild(th);
     if (!pics.length) { th.appendChild(fallback); return left; }
     const main = el("img"); main.alt = ""; th.appendChild(main);
+    main.onload = () => main.classList.toggle("whole", main.naturalWidth / main.naturalHeight > 1.15);
     let i = 0; const btns = []; let count = null;
     const show = k => {
       i = (k + pics.length) % pics.length; main.src = pics[i];
