@@ -149,7 +149,8 @@
   .card[data-line="clay"]{--ac:var(--clay)}
   .thumb{aspect-ratio:1;background:var(--lav);border-radius:12px;display:grid;place-items:center;font-size:4rem;overflow:hidden;border:0;width:100%;cursor:pointer;position:relative;padding:0}
   .thumb img{width:100%;height:100%;object-fit:cover}
-  .thumb img.whole{object-fit:contain}
+  .thumb img.whole{object-fit:contain;position:relative;z-index:1}
+  .thumb.wide::before{content:"";position:absolute;inset:-20px;background:var(--fill) center/cover;filter:blur(16px) brightness(1.04);opacity:.9}
   .thumb img+img{position:absolute;inset:0;opacity:0;transition:opacity .25s}
   .thumb:hover img+img{opacity:1}
   .card.out .thumb{filter:grayscale(.6);opacity:.7}
@@ -166,18 +167,22 @@
   .add:disabled{background:var(--muted);cursor:not-allowed}
   /* ---- product card (shop style) ---- */
   .wrap.wide{max-width:1320px}
+  .shop-group{grid-column:1/-1;font-size:1.45rem;display:flex;align-items:baseline;gap:10px;padding-bottom:8px;margin-top:14px;border-bottom:2px dashed var(--thread)}
+  .shop-group[data-line="clay"]{border-color:var(--clay)}
+  .shop-group:first-child{margin-top:0}
+  .shop-group small{font:500 .9rem "DM Sans",sans-serif;color:var(--muted)}
   .pcard{position:relative;background:var(--card);border:1px solid rgba(180,140,90,.18);border-radius:16px;padding:12px 12px 16px;display:flex;flex-direction:column;box-shadow:0 4px 18px rgba(43,27,58,.07);transition:transform .25s,box-shadow .25s}
   .pcard::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,transparent,#E6C072,transparent)}
   .pcard:hover{transform:translateY(-4px);box-shadow:0 0 0 2px rgba(230,192,114,.45),0 16px 34px rgba(43,27,58,.14)}
   .pcard .thumb{border-radius:12px;background:var(--lav)}
   .pcard .thumb img{transition:transform .45s,opacity .25s}
   .pcard:hover .thumb img:first-child{transform:scale(1.05)}
-  .badges{position:absolute;top:10px;left:10px;display:grid;gap:6px;justify-items:start;z-index:1}
+  .badges{position:absolute;top:10px;left:10px;display:grid;gap:6px;justify-items:start;z-index:2}
   .badges span{font:700 .78rem/1 'DM Sans',sans-serif;color:#fff;padding:6px 10px;border-radius:999px;letter-spacing:.02em;box-shadow:0 2px 6px rgba(0,0,0,.15)}
   .b-off{background:#B3172B}
   .b-tag{background:#2E8B4E;text-transform:uppercase}
   .b-out{background:#6B5C7A;text-transform:uppercase}
-  .pname{font-family:'Lora',Georgia,serif;font-variant:small-caps;font-weight:600;font-size:1.12rem;letter-spacing:.02em;line-height:1.3;margin:14px 0 2px;color:var(--ink)}
+  .pname{font-family:'Lora',Georgia,serif;font-variant:small-caps;font-weight:600;font-size:1.12rem;letter-spacing:.02em;line-height:1.3;margin:14px 0 2px;color:var(--ink);min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .pcat{color:var(--muted);font-size:.92rem}
   .stock{color:#2E8B4E;font-weight:600;font-size:.92rem;margin-top:8px}
   .stock.no{color:var(--muted)}
@@ -283,7 +288,7 @@
   .nav-arrow.prev{left:10px} .nav-arrow.next{right:10px}
   .nav-arrow:hover{background:var(--thread);color:#fff}
   .pic-count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(20,10,30,.7);color:#fff;font-size:.85rem;font-weight:700;padding:2px 12px;border-radius:999px}
-  .pics{position:absolute;right:8px;bottom:8px;background:rgba(20,10,30,.72);color:#fff;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px}
+  .pics{position:absolute;right:8px;bottom:8px;background:rgba(20,10,30,.72);color:#fff;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;z-index:2}
   .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
   .wgroup{margin-top:28px}
   .wtitle{font-size:1.35rem;margin-bottom:14px;display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:2px dashed var(--paper)}
@@ -582,7 +587,9 @@
     return;
   }
 
-  const C = CONFIG, LINES = C.LINES || [], SUBS = C.SUBS || [];
+  const C = CONFIG;
+  const SUBS = (C.SUBS || []).filter(s => PRODUCTS.some(p => p.sub === s.key));
+  const LINES = (C.LINES || []).filter(l => SUBS.some(s => s.line === l.key));
   const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
   const waNum = String(C.WHATSAPP || "").replace(/\D/g, "");
   const wa = t => `https://wa.me/${waNum}?text=${encodeURIComponent(t)}`;
@@ -603,7 +610,7 @@
   PRODUCTS.forEach(p => {
     if (ids.has(p.id)) problems.push(`two products share id ${p.id}; every id must be different`);
     ids.add(p.id);
-    if (!SUBS.some(s => s.key === p.sub)) problems.push(`"${p.name}" has sub "${p.sub}", which is not a product type in SUBS`);
+    if (!(C.SUBS || []).some(s => s.key === p.sub)) problems.push(`"${p.name}" has sub "${p.sub}", which is not a product type in SUBS`);
     if (typeof p.price !== "number") problems.push(`"${p.name}" price must be a number with no quotes or ₹`);
   });
   if (problems.length) {
@@ -725,7 +732,7 @@
     const frag = document.createDocumentFragment();
     if (p.img) {
       const i = el("img"); i.src = p.img; i.alt = p.name; i.loading = "lazy";
-      i.onload = () => { if (i.naturalWidth / i.naturalHeight > 1.15) i.classList.add("whole"); };
+      i.onload = () => { if (i.naturalWidth / i.naturalHeight > 1.15) { i.classList.add("whole"); const t = i.closest(".thumb"); if (t) { t.classList.add("wide"); t.style.setProperty("--fill", cssUrl(i.currentSrc || i.src)); } } };
       i.onerror = () => { i.replaceWith(document.createTextNode(p.emoji || "🌸")); console.warn("Photo not found:", p.img); };
       frag.appendChild(i);
       if (hover && p.img2) { const j = el("img"); j.src = p.img2; j.alt = ""; j.loading = "lazy"; j.onerror = () => j.remove(); frag.appendChild(j); }
@@ -785,7 +792,16 @@
       const r = el("button", "btn alt", "Show all products"); r.onclick = () => { st.q = ""; $("q").value = ""; setFilter("all", ""); };
       e.appendChild(r); grid.appendChild(e); return;
     }
-    list.forEach(p => grid.appendChild(makeCard(p)));
+    const grouped = st.sort === "default" && !st.sub && !st.q;
+    let last = null;
+    list.forEach(p => {
+      if (grouped && p.sub !== last) {
+        const sub = subOf(p), n = list.filter(x => x.sub === p.sub).length;
+        const h = el("h3", "shop-group", sub.name); h.dataset.line = sub.line;
+        h.appendChild(el("small", "", n + (n === 1 ? " piece" : " pieces"))); grid.appendChild(h); last = p.sub;
+      }
+      grid.appendChild(makeCard(p));
+    });
   }
 
   function renderFilters(){
@@ -807,7 +823,7 @@
     const left = el("div", "gal"), th = el("div", "thumb stitch"); left.appendChild(th);
     if (!pics.length) { th.appendChild(fallback); return left; }
     const main = el("img"); main.alt = ""; th.appendChild(main);
-    main.onload = () => main.classList.toggle("whole", main.naturalWidth / main.naturalHeight > 1.15);
+    main.onload = () => { const w = main.naturalWidth / main.naturalHeight > 1.15; main.classList.toggle("whole", w); th.classList.toggle("wide", w); if (w) th.style.setProperty("--fill", cssUrl(main.currentSrc || main.src)); };
     let i = 0; const btns = []; let count = null;
     const show = k => {
       i = (k + pics.length) % pics.length; main.src = pics[i];

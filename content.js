@@ -55,8 +55,8 @@ const CONFIG = {
   SUBS: [
     { key: "fabric-painting", line: "fabric", name: "Fabric painting", emoji: "🎨", img: "", desc: "Hand-painted designs on fabric.", custom: "Painted designs on tote bags, dupattas, kurtas or your own fabric." },
     { key: "embroidery",      line: "fabric", name: "Embroidery",      emoji: "🪡", img: "", desc: "Thread work, stitched slowly.",    custom: "Embroidered hoops, names, flowers and keepsake gifts." },
-    { key: "lippan",          line: "clay",   name: "Lippan art",      emoji: "🪞", img: "", desc: "Clay and mirror wall art.",        custom: "Lippan nameplates and wall pieces in your size and colours." },
-    { key: "jewellery",       line: "clay",   name: "Clay jewellery",  emoji: "🌸", img: "", desc: "Earrings and rakhis in clay.",   custom: "Earrings in your favourite shapes and colours, or a custom clay rakhi." }
+    { key: "jewellery",       line: "clay",   name: "Clay jewellery",  emoji: "🌸", img: "", desc: "Earrings and rakhis in clay.",   custom: "Earrings in your favourite shapes and colours, or a custom clay rakhi." },
+    { key: "lippan",          line: "clay",   name: "Lippan art",      emoji: "🪞", img: "", desc: "Clay and mirror wall art.",        custom: "Lippan nameplates and wall pieces in your size and colours." }
   ],
 
   // ---------- 6. WHY BLOOMSTITCH -----------------------------------------
@@ -115,32 +115,33 @@ const CONFIG = {
    ===================================================================== */
 
 const PRODUCTS = [
-  { id: 9, name: "Hand-painted cartoon sweatshirt", sub: "fabric-painting", price: 0, tag: "New", best: true,
+  // ---- FABRIC PAINTING ----
+  { id: 9, name: "Hand-painted cartoon sweatshirt", sub: "fabric-painting", price: 0, best: true,
     desc: "Mint sweatshirt, hand-painted with a pink panther on the back and a detective following paw prints on the front.",
     emoji: "👕", img: "images/sweatshirt-back.jpg", img2: "images/sweatshirt-front.jpg",
     photos: ["images/sweatshirt-panther-closeup.jpg", "images/sweatshirt-detective-closeup.jpg"] },
-  { id: 17, name: "Peacock feather & flute painting", sub: "fabric-painting", price: 0, tag: "New", best: true, desc: "A peacock feather and bansuri hand-painted on soft pink fabric, finished with tiny pearls.", emoji: "🪶", img: "images/fabric-peacock-flute.jpg" },
-  { id: 10, name: "Minnie jeans pocket",      sub: "fabric-painting", price: 0, tag: "New", desc: "Minnie hand-painted on the back pocket of your jeans.", emoji: "👖", img: "images/work-minnie-jeans.jpg" },
+  { id: 17, name: "Peacock feather & flute painting", sub: "fabric-painting", price: 0, best: true, desc: "A peacock feather and bansuri hand-painted on soft pink fabric, finished with tiny pearls.", emoji: "🪶", img: "images/fabric-peacock-flute.jpg" },
+  { id: 10, name: "Minnie jeans pocket",      sub: "fabric-painting", price: 0, desc: "Minnie hand-painted on the back pocket of your jeans.", emoji: "👖", img: "images/work-minnie-jeans.jpg" },
   { id: 11, name: "Pluto painted jeans",      sub: "fabric-painting", price: 0, desc: "Pluto hand-painted on the front of your jeans.", emoji: "👖", img: "images/work-pluto-jeans.jpg" },
   { id: 12, name: "Superman denim jacket",    sub: "fabric-painting", price: 0, desc: "The Superman logo hand-painted on a denim jacket pocket.", emoji: "🧥", img: "images/work-superman-jacket.jpg" },
   { id: 13, name: "Avengers white denim",     sub: "fabric-painting", price: 0, desc: "The Avengers logo hand-painted on a white denim jacket.", emoji: "🧥", img: "images/work-avengers-denim.jpg" },
   { id: 14, name: "Iron Man T-shirt",         sub: "fabric-painting", price: 0, desc: "Iron Man hand-painted on a red T-shirt.", emoji: "👕", img: "images/work-ironman-tee.jpg" },
-  { id: 3, name: "Embroidered hoop art",  sub: "embroidery",      price: 649,  desc: "A 6 inch hoop of stitched flowers, ready to hang.", emoji: "🌼", img: "", colors: ["Cream", "Sage", "Lavender"] },
-  { id: 4, name: "Embroidered name patch", sub: "embroidery",     price: 349,  tag: "New", desc: "Any name, stitched in your favourite colour.", emoji: "🧵", img: "" },
-  { id: 15, name: "Radhe Radhe Lippan panel", sub: "lippan", price: 0, tag: "New", best: true, desc: "Radha and Krishna in raised clay outlines with mirror work and a mirror border.", emoji: "🪞", img: "images/lippan-radha-krishna.jpg" },
-  { id: 16, name: "Lotus Lippan coaster",     sub: "lippan", price: 0, tag: "New", desc: "A palm-sized round lotus in red and orange with tiny mirrors.", emoji: "🪷", img: "images/lippan-lotus-round.jpg" },
-  { id: 18, name: "Sunflower clay earrings", sub: "jewellery", price: 0, tag: "New", best: true, desc: "Bright yellow sunflower studs with a textured centre, glossy finish.", emoji: "🌻", img: "images/model-sunflower-earrings.jpg", img2: "images/card-sunflower-earrings.jpg", photos: ["images/clay-sunflower-earrings.jpg"] },
-  { id: 19, name: "Grape clay earrings",     sub: "jewellery", price: 0, tag: "New", desc: "Purple grape bunch studs with green leaves. Light and playful.", emoji: "🍇", img: "images/model-grape-earrings.jpg", img2: "images/card-grape-earrings.jpg", photos: ["images/clay-grape-earrings.jpg"] },
-  { id: 20, name: "Seashell clay earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Pink seashell studs with ridged detail, made for beach days.", emoji: "🐚", img: "images/model-seashell-earrings.jpg", img2: "images/card-seashell-earrings.jpg", photos: ["images/clay-seashell-earrings.jpg"] },
-  { id: 21, name: "Starfish clay earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Deep blue starfish studs with white dots and a silver shimmer.", emoji: "⭐", img: "images/model-starfish-earrings.jpg", img2: "images/card-starfish-earrings.jpg", photos: ["images/clay-starfish-earrings.jpg"] },
+  // ---- CLAY JEWELLERY ----
+  { id: 18, name: "Sunflower clay earrings", sub: "jewellery", price: 0, best: true, desc: "Bright yellow sunflower studs with a textured centre, glossy finish.", emoji: "🌻", img: "images/model-sunflower-earrings.jpg", img2: "images/card-sunflower-earrings.jpg", photos: ["images/clay-sunflower-earrings.jpg"] },
+  { id: 19, name: "Grape clay earrings",     sub: "jewellery", price: 0, desc: "Purple grape bunch studs with green leaves. Light and playful.", emoji: "🍇", img: "images/model-grape-earrings.jpg", img2: "images/card-grape-earrings.jpg", photos: ["images/clay-grape-earrings.jpg"] },
+  { id: 20, name: "Seashell clay earrings",  sub: "jewellery", price: 0, desc: "Pink seashell studs with ridged detail, made for beach days.", emoji: "🐚", img: "images/model-seashell-earrings.jpg", img2: "images/card-seashell-earrings.jpg", photos: ["images/clay-seashell-earrings.jpg"] },
+  { id: 21, name: "Starfish clay earrings",  sub: "jewellery", price: 0, desc: "Deep blue starfish studs with white dots and a silver shimmer.", emoji: "⭐", img: "images/model-starfish-earrings.jpg", img2: "images/card-starfish-earrings.jpg", photos: ["images/clay-starfish-earrings.jpg"] },
+  { id: 28, name: "Swirl clay earrings",        sub: "jewellery", price: 0, desc: "Soft blue swirl studs with a pink spiral.", emoji: "🌀", img: "images/model-swirl-earrings.jpg", img2: "images/card-swirl-earrings.jpg", photos: ["images/clay-swirl-earrings.jpg"] },
+  { id: 29, name: "Octopus clay earrings",      sub: "jewellery", price: 0, desc: "Cute purple octopus studs with googly eyes and silver curls.", emoji: "🐙", img: "images/model-octopus-earrings.jpg", img2: "images/card-octopus-earrings.jpg", photos: ["images/clay-octopus-earrings.jpg"] },
+  { id: 23, name: "Red hand-painted earrings",  sub: "jewellery", price: 0, desc: "Round red drops with white hand-painted waves and dots. Light, bold and festive.", emoji: "🔴", img: "images/clay-red-round-earrings.jpg" },
+  { id: 24, name: "Black & red pearl earrings", sub: "jewellery", price: 0, desc: "Half-moon drops in black and red with gold dots and white pearl danglers.", emoji: "🌙", img: "images/clay-black-red-pearl-earrings.jpg" },
+  { id: 25, name: "Tulip pearl earrings",       sub: "jewellery", price: 0, desc: "Pink tulip buds edged in gold, finished with a pearl drop.", emoji: "🌷", img: "images/clay-tulip-pearl-earrings.jpg" },
+  { id: 26, name: "Blue shell pearl earrings",  sub: "jewellery", price: 0, desc: "Royal blue ridged shells with shimmer, a pearl and gold hooks.", emoji: "🐚", img: "images/clay-blue-shell-pearl-earrings.jpg" },
+  { id: 27, name: "Green sunburst earrings",    sub: "jewellery", price: 0, desc: "Metallic green half-moons with a white hand-painted sun.", emoji: "☀️", img: "images/clay-green-sun-earrings.jpg" },
   { id: 22, name: "Superman clay rakhi",     sub: "jewellery", price: 0, tag: "Rakhi", desc: "A handmade clay Superman rakhi on a beaded thread, for your superhero brother.", emoji: "🎀", img: "images/clay-superman-rakhi.jpg" },
-  { id: 23, name: "Red hand-painted earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Round red drops with white hand-painted waves and dots. Light, bold and festive.", emoji: "🔴", img: "images/clay-red-round-earrings.jpg" },
-  { id: 24, name: "Black & red pearl earrings", sub: "jewellery", price: 0, tag: "New", desc: "Half-moon drops in black and red with gold dots and white pearl danglers.", emoji: "🌙", img: "images/clay-black-red-pearl-earrings.jpg" },
-  { id: 25, name: "Tulip pearl earrings",       sub: "jewellery", price: 0, tag: "New", desc: "Pink tulip buds edged in gold, finished with a pearl drop.", emoji: "🌷", img: "images/clay-tulip-pearl-earrings.jpg" },
-  { id: 26, name: "Blue shell pearl earrings",  sub: "jewellery", price: 0, tag: "New", desc: "Royal blue ridged shells with shimmer, a pearl and gold hooks.", emoji: "🐚", img: "images/clay-blue-shell-pearl-earrings.jpg" },
-  { id: 27, name: "Green sunburst earrings",    sub: "jewellery", price: 0, tag: "New", desc: "Metallic green half-moons with a white hand-painted sun.", emoji: "☀️", img: "images/clay-green-sun-earrings.jpg" },
-  { id: 28, name: "Swirl clay earrings",        sub: "jewellery", price: 0, tag: "New", desc: "Soft blue swirl studs with a pink spiral.", emoji: "🌀", img: "images/model-swirl-earrings.jpg", img2: "images/card-swirl-earrings.jpg", photos: ["images/clay-swirl-earrings.jpg"] },
-  { id: 29, name: "Octopus clay earrings",      sub: "jewellery", price: 0, tag: "New", desc: "Cute purple octopus studs with googly eyes and silver curls.", emoji: "🐙", img: "images/model-octopus-earrings.jpg", img2: "images/card-octopus-earrings.jpg", photos: ["images/clay-octopus-earrings.jpg"] },
+  // ---- LIPPAN ART ----
+  { id: 15, name: "Radhe Radhe Lippan panel", sub: "lippan", price: 0, best: true, desc: "Radha and Krishna in raised clay outlines with mirror work and a mirror border.", emoji: "🪞", img: "images/lippan-radha-krishna.jpg" },
+  { id: 16, name: "Lotus Lippan coaster",     sub: "lippan", price: 0, desc: "A palm-sized round lotus in red and orange with tiny mirrors.", emoji: "🪷", img: "images/lippan-lotus-round.jpg" }
 ];
 
 
