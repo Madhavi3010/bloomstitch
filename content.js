@@ -29,7 +29,7 @@ const CONFIG = {
   // ---------- 2. TOP OF THE PAGE -----------------------------------------
   HERO_TITLE: "Painted, stitched and sculpted by hand.",
   HERO_TEXT: "Fabric painting and embroidery. Lippan art and clay jewellery. Every Bloomstitch piece is made one at a time.",
-  HERO_IMAGE: "",              // A wide photo, e.g. "images/hero.jpg". Leave "" for the colour background.
+  HERO_IMAGE: "images/hero.jpg",              // A wide photo, e.g. "images/hero.jpg". Leave "" for the colour background.
 
   // ---------- 3. CART REWARDS (set an amount to 0 to switch it off) -------
   FREE_SHIPPING_AT: 999,

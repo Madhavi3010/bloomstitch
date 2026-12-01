@@ -84,6 +84,16 @@
     background-size:cover;background-position:center}
   .hero::after{content:"";position:absolute;inset:14px;border:2px dashed rgba(255,255,255,.55);border-radius:var(--r);pointer-events:none}
   .hero .wrap{position:relative;z-index:1;padding-top:60px;padding-bottom:60px;width:100%}
+  /* light photo version (used when HERO_IMAGE is set) */
+  .hero.photo{color:#2B1B3A;background-color:#FAF5EE;background-position:right center;
+    background-image:linear-gradient(90deg,rgba(250,245,238,.97) 0%,rgba(250,245,238,.9) 34%,rgba(250,245,238,.5) 50%,rgba(250,245,238,0) 64%),var(--hero-img)}
+  .hero.photo h1{font-size:clamp(2.4rem,5.4vw,4.4rem);max-width:13ch}
+  .hero.photo p{max-width:38ch}
+  .hero.photo::after{border-color:rgba(228,69,122,.4)}
+  .hero.photo p{color:#5B4A6A}
+  .hero.photo .btn.light{background:#2B1B3A;color:#fff;border-color:#2B1B3A}
+  .hero.photo .btn.ghost{color:#2B1B3A;border-color:#2B1B3A}
+  .hero.photo .btn.light:hover,.hero.photo .btn.ghost:hover{background:var(--thread);border-color:var(--thread);color:#fff}
   .hero h1{font-size:clamp(2.4rem,6.5vw,5rem);font-weight:800;letter-spacing:-.02em;max-width:14ch}
   .hero p{margin:18px 0 28px;max-width:46ch;font-size:1.15rem;color:rgba(255,255,255,.9)}
   .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -310,6 +320,9 @@
     .about,.qv,.tiles{grid-template-columns:1fr}
     .tile{min-height:360px}
     .hero::after{inset:8px}
+    .hero.photo{min-height:auto;background-color:#FAF5EE;background-repeat:no-repeat;background-position:78% 100%,78% 100%;background-size:100% 100%,190% auto;
+      background-image:linear-gradient(180deg,#FAF5EE 0%,#FAF5EE 52%,rgba(250,245,238,.6) 62%,rgba(250,245,238,0) 74%),var(--hero-img)}
+    .hero.photo .wrap{padding-top:44px;padding-bottom:96vw}
     .qv .thumb{font-size:4.5rem;max-height:46vh}
     .wa-float span{display:none}
     .wgrid{grid-template-columns:1fr 1fr;gap:10px}
@@ -602,7 +615,7 @@
   // ---------- static content ----------
   $("heroTitle").textContent = C.HERO_TITLE;
   $("heroText").textContent = C.HERO_TEXT;
-  if (C.HERO_IMAGE) $("hero").style.setProperty("--hero-img", cssUrl(C.HERO_IMAGE));
+  if (C.HERO_IMAGE) { $("hero").style.setProperty("--hero-img", cssUrl(C.HERO_IMAGE)); $("hero").classList.add("photo"); }
   const rewards = [];
   if (C.FREE_SHIPPING_AT) rewards.push(`Free shipping above ${inr(C.FREE_SHIPPING_AT)}`);
   if (C.DISCOUNT_AT) rewards.push(`${C.DISCOUNT_PERCENT}% off above ${inr(C.DISCOUNT_AT)}`);
