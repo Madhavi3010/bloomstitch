@@ -31,6 +31,17 @@ const CONFIG = {
   HERO_TEXT: "Fabric painting and embroidery. Lippan art and clay jewellery. Every Bloomstitch piece is made one at a time.",
   HERO_IMAGE: "images/hero.jpg?v=2",              // A wide photo, e.g. "images/hero.jpg". Leave "" for the colour background.
 
+  // Slideshow at the top. Each slide: a wide photo (empty space on the left works best),
+  // a heading, a line of text, and the shop button.
+  // button.sub must be a product type: "fabric-painting", "jewellery" or "lippan".
+  // Delete all slides (keep the [ ]) to show just HERO_TITLE, HERO_TEXT and HERO_IMAGE.
+  HERO_SLIDES: [
+    { img: "images/hero.jpg?v=2",    title: "Clay earrings, made by hand.",   text: "Light, playful studs and drops, shaped and painted one pair at a time.",              button: { label: "Shop clay jewellery",  sub: "jewellery" } },
+    { img: "images/hero-lippan.jpg",  title: "Lippan art for your walls.",     text: "Clay and mirror work in traditional patterns, made in your size and colours.",          button: { label: "Shop Lippan art",      sub: "lippan" } },
+    { img: "images/hero-fabric.jpg",  title: "Your clothes, hand-painted.",    text: "T-shirts, jackets and jeans painted with the designs you love.",                         button: { label: "Shop fabric painting", sub: "fabric-painting" } }
+  ],
+  SLIDE_SECONDS: 6,            // how long each slide stays before the next one
+
   // ---------- 3. CART REWARDS (set an amount to 0 to switch it off) -------
   FREE_SHIPPING_AT: 999,
   DISCOUNT_AT: 2000, DISCOUNT_PERCENT: 10,

@@ -131,6 +131,20 @@ Customers tap a photo to see it bigger and swipe through the rest. **"Want one l
 
 ---
 
+## Top slideshow
+
+The slides at the top are in `HERO_SLIDES` in `content.js`. Each slide has a photo, a heading, a line of text and a shop button:
+
+```js
+{ img: "images/hero-lippan.jpg", title: "Lippan art for your walls.", text: "Clay and mirror work...", button: { label: "Shop Lippan art", sub: "lippan" } },
+```
+
+- Use wide photos with **empty space on the left**, where the text sits.
+- `sub` picks which products the button shows: `"fabric-painting"`, `"jewellery"` or `"lippan"`.
+- Change the speed with `SLIDE_SECONDS`.
+
+---
+
 ## Cart rewards
 
 ```js

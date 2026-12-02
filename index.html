@@ -87,8 +87,21 @@
   /* light photo version (used when HERO_IMAGE is set) */
   .hero.photo{color:#2B1B3A;background-color:#FAF5EE;background-position:right center;
     background-image:linear-gradient(90deg,rgba(250,245,238,.97) 0%,rgba(250,245,238,.9) 34%,rgba(250,245,238,.5) 50%,rgba(250,245,238,0) 64%),var(--hero-img)}
-  .hero.photo h1{font-size:clamp(2.4rem,5.4vw,4.4rem);max-width:13ch}
-  .hero.photo p{max-width:38ch}
+  .hero.slides{background:#FAF5EE;color:#2B1B3A;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background-color:#FAF5EE;background-position:right center;background-size:cover;opacity:0;transition:opacity 1s ease;
+    background-image:linear-gradient(90deg,rgba(250,245,238,.97) 0%,rgba(250,245,238,.9) 34%,rgba(250,245,238,.5) 50%,rgba(250,245,238,0) 64%),var(--img)}
+  .hero-bg.on{opacity:1}
+  .hero.slides .wrap{transition:opacity .45s}
+  .hero.slides .wrap.fade{opacity:0}
+  .dots{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:10px;z-index:2;background:rgba(250,245,238,.85);padding:7px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .dots button{width:11px;height:11px;border-radius:999px;border:0;padding:0;background:rgba(43,27,58,.25);cursor:pointer;transition:width .3s,background .3s}
+  .dots button[aria-current="true"]{width:30px;background:var(--thread)}
+  .hero.photo h1,.hero.slides h1{font-size:clamp(2.4rem,5.4vw,4.4rem);max-width:13ch}
+  .hero.photo p,.hero.slides p{max-width:38ch;color:#5B4A6A}
+  .hero.slides::after{border-color:rgba(228,69,122,.4);z-index:1}
+  .hero.slides .btn.light{background:#2B1B3A;color:#fff;border-color:#2B1B3A}
+  .hero.slides .btn.ghost{color:#2B1B3A;border-color:#2B1B3A}
+  .hero.slides .btn.light:hover,.hero.slides .btn.ghost:hover{background:var(--thread);border-color:var(--thread);color:#fff}
   .hero.photo::after{border-color:rgba(228,69,122,.4)}
   .hero.photo p{color:#5B4A6A}
   .hero.photo .btn.light{background:#2B1B3A;color:#fff;border-color:#2B1B3A}
@@ -349,6 +362,13 @@
     .hero.photo{min-height:auto;background-color:#FAF5EE;background-repeat:no-repeat;background-position:78% 100%,78% 100%;background-size:100% 100%,190% auto;
       background-image:linear-gradient(180deg,#FAF5EE 0%,#FAF5EE 52%,rgba(250,245,238,.6) 62%,rgba(250,245,238,0) 74%),var(--hero-img)}
     .hero.photo .wrap{padding-top:44px;padding-bottom:96vw}
+    .hero.slides{min-height:auto}
+    .hero.slides .wrap{padding-top:44px;padding-bottom:calc(96vw + 20px)}
+    .hero-bg{background-repeat:no-repeat;background-position:88% 100%,88% 100%;background-size:100% 100%,190% auto;
+      background-image:linear-gradient(180deg,#FAF5EE 0%,#FAF5EE 52%,rgba(250,245,238,.6) 62%,rgba(250,245,238,0) 74%),var(--img)}
+    .hero.slides h1{min-height:2.2em}
+    .hero.slides p{min-height:4.5em}
+    .dots{bottom:22px}
     .qv .thumb{font-size:4.5rem;max-height:46vh}
     .wa-float span{display:none}
     .wgrid{grid-template-columns:1fr 1fr;gap:10px}
@@ -371,6 +391,7 @@
     .add{width:100%}
   }
   @media(prefers-reduced-motion:reduce){
+    .hero-bg,.hero.slides .wrap{transition:none}
     html{scroll-behavior:auto}
     #drawer,.scrim,.toast,.bar i{transition:none}
     #count.bump{animation:none}
@@ -721,9 +742,50 @@
     document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeDropdowns(); if (!e.target.closest("nav")) closeMenus(); });
     $("menuBtn").onclick = () => { const o = !ul.classList.contains("open"); ul.classList.toggle("open", o); $("menuBtn").setAttribute("aria-expanded", o); };
 
-    // hero buttons
+    // hero: slideshow if slides are set, otherwise one picture
+    const slides = (C.HERO_SLIDES || []).filter(x => x && x.img);
+    if (slides.length) { buildSlides(slides); return heroDone(); }
     LINES.forEach((l, i) => { const b = el("a", "btn " + (i === 0 ? "light" : "clay"), "Shop " + l.name); b.href = "#shop"; b.onclick = e => { e.preventDefault(); go(l.key, ""); }; $("heroCtas").appendChild(b); });
     const cu = el("a", "btn ghost", "Custom order"); cu.href = "#custom"; $("heroCtas").appendChild(cu);
+    heroDone();
+  })();
+
+  function buildSlides(slides){
+    const hero = $("hero"), wrap = hero.querySelector(".wrap");
+    hero.classList.remove("photo"); hero.classList.add("slides"); hero.style.removeProperty("--hero-img");
+    hero.setAttribute("aria-roledescription", "carousel");
+    const layers = slides.map((sl, i) => { const d = el("div", "hero-bg" + (i ? "" : " on")); d.style.setProperty("--img", cssUrl(sl.img)); d.setAttribute("aria-hidden", "true"); hero.insertBefore(d, wrap); return d; });
+    slides.slice(1).forEach(sl => { const im = new Image(); im.src = sl.img; });   // preload
+    const dots = el("div", "dots");
+    const show = (k, user) => {
+      cur = (k + slides.length) % slides.length; const sl = slides[cur];
+      layers.forEach((l, i) => l.classList.toggle("on", i === cur));
+      [...dots.children].forEach((b, i) => b.setAttribute("aria-current", i === cur));
+      const fill = () => {
+        $("heroTitle").textContent = sl.title || C.HERO_TITLE; $("heroText").textContent = sl.text || C.HERO_TEXT;
+        const ctas = $("heroCtas"); ctas.innerHTML = "";
+        const bt = sl.button || {}; const sub = SUBS.find(x => x.key === bt.sub);
+        if (sub) { const b = el("a", "btn " + (sub.line === "clay" ? "clay" : "light"), bt.label || ("Shop " + sub.name)); b.href = "#shop"; b.onclick = e => { e.preventDefault(); go(sub.line, sub.key); }; ctas.appendChild(b); }
+        const all = el("a", "btn " + (sub && sub.line === "clay" ? "light" : "clay"), "Shop all"); all.href = "#shop"; all.onclick = e => { e.preventDefault(); go("all", ""); }; ctas.appendChild(all);
+        const cu = el("a", "btn ghost", "Custom order"); cu.href = "#custom"; ctas.appendChild(cu);
+      };
+      if (first) { fill(); first = false; } else { wrap.classList.add("fade"); setTimeout(() => { fill(); wrap.classList.remove("fade"); }, 450); }
+      if (user) restart();
+    };
+    let cur = 0, first = true, timer = null, paused = false;
+    slides.forEach((sl, i) => { const b = el("button"); b.setAttribute("aria-label", "Show slide " + (i + 1)); b.onclick = () => show(i, true); dots.appendChild(b); });
+    if (slides.length > 1) hero.appendChild(dots);
+    const restart = () => { clearInterval(timer); if (slides.length > 1 && !reduce()) timer = setInterval(() => { if (!paused && !document.hidden) show(cur + 1); }, Math.max(3, C.SLIDE_SECONDS || 6) * 1000); };
+    hero.addEventListener("mouseenter", () => paused = true); hero.addEventListener("mouseleave", () => paused = false);
+    hero.addEventListener("focusin", () => paused = true); hero.addEventListener("focusout", () => paused = false);
+    let x0 = null;
+    hero.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1), true); x0 = null; });
+    show(0); restart();
+  }
+
+  function heroDone(){
+    (function(){
 
     // big craft tiles
     LINES.forEach(l => {
@@ -753,6 +815,7 @@
     LINES.forEach(l => { const li = el("li"); li.appendChild(anchor(l.name, () => go(l.key, ""))); $("footShop").appendChild(li); });
     SUBS.forEach(s => { const li = el("li"); li.appendChild(anchor(s.name, () => go(s.line, s.key))); $("footShop").appendChild(li); });
   })();
+  }
 
   // ---------- products ----------
   function thumbInner(p, hover){
