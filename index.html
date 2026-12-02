@@ -301,6 +301,27 @@
   .strip button{flex:0 0 64px;height:64px;padding:0;border:2px solid var(--lav);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--lav)}
   .strip button[aria-pressed="true"]{border-color:var(--thread)}
   .strip img{width:100%;height:100%;object-fit:cover}
+  #ask{max-width:520px}
+  .askf{padding:22px;display:grid;gap:14px}
+  .ask-head{display:flex;gap:14px;align-items:center;padding-right:34px}
+  .ask-head .mini{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--lav);flex:none;display:grid;place-items:center;font-size:1.8rem}
+  .ask-head .mini img{width:100%;height:100%;object-fit:cover}
+  .ask-head h3{font-family:'Lora',Georgia,serif;font-size:1.2rem;line-height:1.25}
+  .ask-head small{color:var(--muted)}
+  .askf fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+  .askf legend{font-weight:700;margin-bottom:8px}
+  .qopt{display:flex;gap:10px;align-items:center;font-weight:500;padding:10px 12px;border:2px solid var(--lav);border-radius:12px;cursor:pointer;background:var(--card)}
+  .qopt:has(input:checked){border-color:var(--wa);background:rgba(31,168,85,.08)}
+  .qopt input{width:18px;height:18px;accent-color:var(--wa);flex:none}
+  .askf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .askf textarea{min-height:70px}
+  .preview{background:var(--lav);border-radius:12px;padding:12px 14px;font-size:.88rem;white-space:pre-wrap;color:var(--ink);max-height:180px;overflow:auto}
+  .preview-label{font-size:.85rem;color:var(--muted);margin-bottom:-8px}
+  .askf .hint{font-size:.82rem;color:var(--muted);text-align:center;margin-top:-6px}
+  .askf .btn.disabled{opacity:.5;pointer-events:none}
+  .askf a.btn.wa{position:sticky;bottom:0;box-shadow:0 -10px 16px var(--paper)}
+  #ask{overflow:auto}
+  @media(max-width:480px){.askf .two{grid-template-columns:1fr}}
   .share{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.9rem;justify-self:start;padding:0}
 
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:8px 8px 8px 20px;border-radius:999px;transition:transform .25s;z-index:50;font-weight:500;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
@@ -549,6 +570,7 @@
 </aside>
 
 <dialog id="qv" aria-label="Product details"></dialog>
+<dialog id="ask" aria-label="Ask about a product"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastBtn" hidden>View cart</button></div>
 
 <!-- All editable content lives in this file -->
@@ -595,7 +617,9 @@
   const LINES = (C.LINES || []).filter(l => SUBS.some(s => s.line === l.key));
   const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
   const waNum = String(C.WHATSAPP || "").replace(/\D/g, "");
-  const wa = t => `https://wa.me/${waNum}?text=${encodeURIComponent(t)}`;
+  const isPhone = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || (navigator.userAgentData && navigator.userAgentData.mobile);
+  const wa = t => isPhone ? `https://wa.me/${waNum}?text=${encodeURIComponent(t)}`
+                          : `https://web.whatsapp.com/send?phone=${waNum}&text=${encodeURIComponent(t)}`;
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const subOf = p => SUBS.find(s => s.key === p.sub) || { name: "", line: "", key: "" };
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -765,7 +789,7 @@
     card.appendChild(pr);
     let btn;
     if (!p.price && !p.soldOut) {
-      btn = el("a", "pbtn wa", "Ask price"); btn.appendChild(el("span", "long", " on WhatsApp")); btn.href = wa(`Hi Bloomstitch, what is the price of: ${p.name}?`); btn.target = "_blank"; btn.rel = "noopener";
+      btn = el("button", "pbtn wa", "Ask price"); btn.appendChild(el("span", "long", " on WhatsApp")); btn.onclick = () => openAsk(p);
     } else {
       btn = el("button", "pbtn", p.soldOut ? "Sold out" : (p.colors ? "Choose options" : "Add to Cart"));
       btn.disabled = !!p.soldOut;
@@ -915,8 +939,8 @@
       add.onclick = () => { addToCart(p, sel ? sel.value : "", Math.max(1, Math.min(20, parseInt(qi.value) || 1))); qv.close(); };
       box.appendChild(add);
     }
-    const ask = el("a", "btn " + (!p.price && !p.soldOut ? "wa" : "alt") + " wide", p.soldOut ? "Ask when it is back" : (p.price ? "Ask about this piece" : "Ask price on WhatsApp")); ask.target = "_blank"; ask.rel = "noopener";
-    ask.href = wa(`Hi Bloomstitch, I have a question about: ${p.name}`);
+    const ask = el("button", "btn " + (!p.price && !p.soldOut ? "wa" : "alt") + " wide", p.soldOut ? "Ask when it is back" : (p.price ? "Ask about this piece" : "Ask price on WhatsApp"));
+    ask.onclick = () => { qv.close(); openAsk(p); };
     box.appendChild(ask);
     const share = el("button", "share", "Copy link to this product");
     share.onclick = async () => {
@@ -934,6 +958,66 @@
     const p = PRODUCTS.find(x => String(x.id) === m[1]); if (p) { goTo("shop"); openQV(p); }
   }
   window.addEventListener("hashchange", openFromHash);
+
+  // ---------- enquiry form: builds a clear WhatsApp message ----------
+  const askBox = $("ask");
+  function openAsk(p){
+    const s = subOf(p);
+    askBox.innerHTML = "";
+    const f = el("form", "askf");
+    const head = el("div", "ask-head");
+    const mini = el("div", "mini"); mini.appendChild(thumbInner(p, false));
+    const ht = el("div"); ht.appendChild(el("h3", "", p.name)); ht.appendChild(el("small", "", s.name + " · " + (p.price ? inr(p.price) : "Price on request")));
+    head.append(mini, ht); f.appendChild(head);
+
+    const qs = [];
+    if (p.soldOut) qs.push(["When will it be back in stock?", true]);
+    if (!p.price) qs.push(["What is the price?", true]);
+    qs.push(["Is it ready to ship, or made to order?", !p.soldOut]);
+    qs.push(["Can I get it in other colours or a different size?", false]);
+    qs.push(["How long will delivery take to my city?", false]);
+    qs.push(["Can you send more photos or a video?", false]);
+    const fs = el("fieldset"); fs.appendChild(el("legend", "", "What would you like to know?"));
+    const boxes = qs.map(([q, on]) => {
+      const l = el("label", "qopt"); const c = el("input"); c.type = "checkbox"; c.checked = on; c.value = q;
+      l.append(c, document.createTextNode(q)); fs.appendChild(l); return c;
+    });
+    f.appendChild(fs);
+
+    const two = el("div", "two");
+    const field = (label, attrs) => { const l = el("label", "", label); const i = el("input"); Object.assign(i, attrs); l.appendChild(i); return [l, i]; };
+    const [ql, qty] = field("Quantity", { type: "number", min: 1, max: 50, value: 1, inputMode: "numeric" });
+    const [nl, nm] = field("Your name", { autocomplete: "name", value: store.get("bs-name", "") });
+    two.append(ql, nl); f.appendChild(two);
+    const [cl, city] = field("City and PIN code", { autocomplete: "address-level2", value: store.get("bs-city", "") }); f.appendChild(cl);
+    const notel = el("label", "", "Anything else? (optional)"); const note = el("textarea"); note.placeholder = "e.g. I need it by 15 Dec, or I want it in pink"; notel.appendChild(note); f.appendChild(notel);
+
+    f.appendChild(el("div", "preview-label", "Your message"));
+    const pv = el("div", "preview"); f.appendChild(pv);
+    const send = el("a", "btn wa wide", "Send on WhatsApp"); send.target = "_blank"; send.rel = "noopener"; f.appendChild(send);
+    f.appendChild(el("p", "hint", "Opens WhatsApp with this message ready. Nothing is charged."));
+
+    const link = location.href.split("#")[0] + "#product-" + p.id;
+    const build = () => {
+      const picked = boxes.filter(b => b.checked).map(b => b.value);
+      let m = `Hi Bloomstitch! 👋\nI'm interested in *${p.name}* (${s.name}).\n${link}`;
+      if (picked.length) m += "\n\nCould you please tell me:\n" + picked.map((q, i) => `${i + 1}. ${q}`).join("\n");
+      const q = Math.max(1, parseInt(qty.value) || 1);
+      m += `\n\nQuantity: ${q}`;
+      if (nm.value.trim()) m += `\nName: ${nm.value.trim()}`;
+      if (city.value.trim()) m += `\nCity/PIN: ${city.value.trim()}`;
+      if (note.value.trim()) m += `\nNote: ${note.value.trim()}`;
+      m += "\n\nThank you!";
+      pv.textContent = m; send.href = wa(m);
+      send.classList.toggle("disabled", !picked.length && !note.value.trim());
+    };
+    f.addEventListener("input", build); f.addEventListener("change", build);
+    f.onsubmit = e => e.preventDefault();
+    send.onclick = () => { store.set("bs-name", nm.value.trim()); store.set("bs-city", city.value.trim()); setTimeout(() => askBox.close(), 300); };
+    const x = el("button", "close", "✕"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.onclick = () => askBox.close();
+    askBox.append(f, x); build(); askBox.showModal();
+  }
+  askBox.addEventListener("click", e => { if (e.target === askBox) askBox.close(); });
 
   // ---------- cart ----------
   let cart = store.get("bs-cart", []);
