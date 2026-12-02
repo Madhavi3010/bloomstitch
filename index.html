@@ -557,7 +557,10 @@
   window.__content = { missing: false, error: "" };
   window.addEventListener("error", e => { if (e.filename && /content\.js/.test(e.filename)) window.__content.error = e.message + " (around line " + e.lineno + ")"; });
 </script>
-<script src="content.js" onerror="window.__content.missing = true"></script>
+<script>
+  // Always load the newest content.js (so price and product changes show straight away)
+  document.write('<script src="content.js?v=' + Date.now() + '" onerror="window.__content.missing = true"><\/script>');
+</script>
 
 <script>
 /* =====================================================================

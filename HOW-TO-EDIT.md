@@ -37,6 +37,8 @@ Your website lives in your GitHub account, so nothing is stored only on your com
 4. Click the green **Commit changes** button, then **Commit changes** again.
 5. Wait about 1 minute, then refresh your website. Your change is live.
 
+**Change not showing?** The site always loads the newest `content.js`, so price and product changes show about a minute after you save. If a *photo* you replaced (same file name) still looks old, refresh with **Ctrl+Shift+R**, or give the new photo a new name.
+
 **Made a mistake?** Every save is kept. On the `content.js` page, click **History** to see older versions, open one, and copy its text back.
 
 **Add photos:** open the **images** folder, click **Add file → Upload files**, drag your photos in, then click **Commit changes**.
