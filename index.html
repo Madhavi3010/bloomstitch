@@ -428,14 +428,6 @@
 
   <div class="trust" id="trust"></div>
 
-  <section id="crafts">
-    <div class="wrap">
-      <h2>Choose your craft</h2>
-      <p class="sub">Two worlds, one studio. Pick one to start.</p>
-      <div class="tiles" id="lineTiles"></div>
-    </div>
-  </section>
-
   <section id="best" class="band">
     <div class="wrap wide">
       <h2>Best sellers</h2>
@@ -786,19 +778,6 @@
 
   function heroDone(){
     (function(){
-
-    // big craft tiles
-    LINES.forEach(l => {
-      const t = el("div", "tile"); t.dataset.line = l.key;
-      if (l.img) t.style.setProperty("--bg", cssUrl(l.img));
-      t.appendChild(el("div", "big", l.emoji)).setAttribute("aria-hidden", "true");
-      t.appendChild(el("h3", "", l.name)); t.appendChild(el("p", "", l.tagline));
-      const pills = el("div", "pills");
-      SUBS.filter(s => s.line === l.key).forEach(s => { const p = el("button", "pill", s.name); p.onclick = () => go(l.key, s.key); pills.appendChild(p); });
-      t.appendChild(pills);
-      const b = el("button", "btn light", "Shop all " + l.name); b.style.alignSelf = "flex-start"; b.onclick = () => go(l.key, "");
-      t.appendChild(b); $("lineTiles").appendChild(t);
-    });
 
     // custom order cards
     SUBS.forEach(s => {
