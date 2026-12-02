@@ -123,9 +123,9 @@ const PRODUCTS = [
   { id: 17, name: "Peacock feather & flute painting", sub: "fabric-painting", price: 0, best: true, desc: "A peacock feather and bansuri hand-painted on soft pink fabric, finished with tiny pearls.", emoji: "🪶", img: "images/fabric-peacock-flute.jpg" },
   { id: 10, name: "Minnie jeans pocket",      sub: "fabric-painting", price: 0, desc: "Minnie hand-painted on the back pocket of your jeans.", emoji: "👖", img: "images/work-minnie-jeans.jpg" },
   { id: 11, name: "Pluto painted jeans",      sub: "fabric-painting", price: 0, desc: "Pluto hand-painted on the front of your jeans.", emoji: "👖", img: "images/work-pluto-jeans.jpg" },
-  { id: 12, name: "Superman denim jacket",    sub: "fabric-painting", price: 0, desc: "The Superman logo hand-painted on a denim jacket pocket.", emoji: "🧥", img: "images/work-superman-jacket.jpg" },
-  { id: 13, name: "Avengers white denim",     sub: "fabric-painting", price: 0, desc: "The Avengers logo hand-painted on a white denim jacket.", emoji: "🧥", img: "images/work-avengers-denim.jpg" },
-  { id: 14, name: "Iron Man T-shirt",         sub: "fabric-painting", price: 0, desc: "Iron Man hand-painted on a red T-shirt.", emoji: "👕", img: "images/work-ironman-tee.jpg" },
+  { id: 12, name: "Superman denim jacket",    sub: "fabric-painting", price: 0, desc: "The Superman logo hand-painted on a denim jacket pocket.", emoji: "🧥", img: "images/model-superman-jacket.jpg", img2: "images/work-superman-jacket.jpg" },
+  { id: 13, name: "Avengers white denim",     sub: "fabric-painting", price: 0, desc: "The Avengers logo hand-painted on a white denim jacket.", emoji: "🧥", img: "images/model-avengers-denim.jpg", img2: "images/work-avengers-denim.jpg" },
+  { id: 14, name: "Iron Man T-shirt",         sub: "fabric-painting", price: 0, desc: "Iron Man hand-painted on a red T-shirt.", emoji: "👕", img: "images/model-ironman-tee.jpg", img2: "images/work-ironman-tee.jpg" },
   // ---- CLAY JEWELLERY ----
   { id: 18, name: "Sunflower clay earrings", sub: "jewellery", price: 0, best: true, desc: "Bright yellow sunflower studs with a textured centre, glossy finish.", emoji: "🌻", img: "images/model-sunflower-earrings.jpg", img2: "images/card-sunflower-earrings.jpg" },
   { id: 19, name: "Grape clay earrings",     sub: "jewellery", price: 0, desc: "Purple grape bunch studs with green leaves. Light and playful.", emoji: "🍇", img: "images/model-grape-earrings.jpg", img2: "images/card-grape-earrings.jpg" },
